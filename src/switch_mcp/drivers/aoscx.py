@@ -31,6 +31,7 @@ from typing import Any, Final
 from urllib.parse import quote, unquote
 
 from ..analysis import normalize_mac
+from ..config_redact import redact_config
 from ..transports.base import CommandResult
 from ..transports.ssh import CliProfile
 from .base import (
@@ -683,18 +684,8 @@ def parse_logs(results: list[CommandResult], args: CapArgs) -> str:
     return "\n".join(reversed(lines[:n]))
 
 
-_SECRET_RES: Final = (
-    re.compile(r"(?im)(\b(?:ciphertext|plaintext)\s+)\S+"),
-    re.compile(r'(?im)(\bcommunity\s+)("[^"]*"|\S+)'),
-    re.compile(r'(?im)(\bkey\s+)(?!ciphertext|plaintext)("[^"]*"|\S+)'),
-)
-
-
 def parse_running_config(results: list[CommandResult], _args: CapArgs) -> str:
-    text = _text(results)
-    for pat in _SECRET_RES:
-        text = pat.sub(r"\1<redacted>", text)
-    return text
+    return redact_config(_text(results))
 
 
 def build_running_config(args: CapArgs) -> list[str]:

@@ -18,6 +18,7 @@ from __future__ import annotations
 import re
 from typing import Any, Final
 
+from ..config_redact import redact_config
 from ..parsing import (
     nonempty_lines,
     parse_fixed_table,
@@ -530,6 +531,10 @@ def build_running_config(args: CapArgs) -> list[str]:
     return ["show running-config"]
 
 
+def parse_running_config(results: list[CommandResult], _args: CapArgs) -> str:
+    return redact_config(_text(results))
+
+
 def parse_logs(results: list[CommandResult], args: CapArgs) -> str:
     lines = nonempty_lines(_text(results))
     # Drop the logging-configuration preamble if the buffer command prints it.
@@ -728,7 +733,9 @@ class FsosDriver(SwitchDriver):
                 name_field="prefix",
             ),
             LOGS: Capability(LOGS, "text", one("show logging buffer"), parse_logs),
-            RUNNING_CONFIG: Capability(RUNNING_CONFIG, "text", build_running_config),
+            RUNNING_CONFIG: Capability(
+                RUNNING_CONFIG, "text", build_running_config, parse_running_config
+            ),
             NTP: Capability(NTP, "text", one("show ntp associations")),
             MANAGEMENT_IP: Capability(
                 MANAGEMENT_IP,

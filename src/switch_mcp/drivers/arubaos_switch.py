@@ -21,6 +21,7 @@ from datetime import datetime, timedelta
 from typing import Any, Final
 
 from ..analysis import normalize_mac
+from ..config_redact import redact_config
 from ..parsing import snake, split_blocks
 from ..transports.base import CommandResult
 from ..transports.ssh import CliProfile
@@ -707,19 +708,8 @@ def parse_logs(results: list[CommandResult], args: CapArgs) -> str:
     return "\n".join(reversed(events[:n]))
 
 
-_SECRET_RES: Final = (
-    re.compile(r'(?im)(\bcommunity\s+)("[^"]*"|\S+)'),
-    re.compile(r'(?im)(\bkey\s+)("[^"]*"|\S+)'),
-    re.compile(r"(?im)^(\s*password\s+\S+(?:\s+user-name\s+\S+)?\s+\S+\s+)(\S+)"),
-    re.compile(r'(?im)(\bsecret\s+)("[^"]*"|\S+)'),
-)
-
-
 def parse_running_config(results: list[CommandResult], _args: CapArgs) -> str:
-    text = _text(results)
-    for pat in _SECRET_RES:
-        text = pat.sub(r"\1<redacted>", text)
-    return text
+    return redact_config(_text(results))
 
 
 def build_running_config(args: CapArgs) -> list[str]:

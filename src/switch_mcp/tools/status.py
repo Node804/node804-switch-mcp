@@ -15,6 +15,7 @@ from node804_mcp_toolkit import AuditSink, Mode, Pagination, describe_tls
 from pydantic import Field
 
 from ..config.switches import get_defaults, is_multi_switch, list_switch_entries
+from ..config_redact import redact_config
 from ..drivers import base as caps
 from ..drivers import list_drivers
 from ..parsing import filter_lines
@@ -144,7 +145,9 @@ def register_status_tools(ctx: ToolContext, *, audit_sink: AuditSink) -> None:
         results = await execute(session, [cmd])
         if isinstance(results, dict):
             return results
-        lines = filter_lines(results[0].output.splitlines(), pattern)
+        # Same secret redaction as get_running_config: the escape hatch must not
+        # return what the dedicated tool hides (e.g. 'show running-config').
+        lines = filter_lines(redact_config(results[0].output).splitlines(), pattern)
         chunk = lines[pagination.offset : pagination.offset + pagination.limit]
         out: dict[str, Any] = {
             "switch": session.entry.name,
