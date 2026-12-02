@@ -103,6 +103,27 @@ ALWAYS_BLOCKED_READS: Final = (
     "show tech",
     "display diagnostic-information",
 )
+
+
+def _matches_blocked(words: list[str], blocked: str) -> bool:
+    """Word-by-word match with CLI abbreviation semantics.
+
+    Switch CLIs accept any unambiguous prefix ("sh snm" = "show snmp-server"), so a
+    plain string prefix check is bypassable. Each typed word after the verb blocks
+    when it is a prefix of the blocked word ("snm" -> "snmp") or extends it
+    ("snmpv3", "snmp-server" -> "snmp"). The verb itself was already matched
+    exactly against read_verbs.
+    """
+    parts = blocked.lower().split()
+    if len(words) < len(parts) or words[0].lower() != parts[0]:
+        return False
+    for typed, word in zip(words[1:], parts[1:], strict=False):
+        t = typed.lower()
+        if not (word.startswith(t) or t.startswith(word)):
+            return False
+    return True
+
+
 _SAFE_CHARS_RE: Final = re.compile(r"^[A-Za-z0-9 _./:,()\-|\"*@+]+$")
 
 
@@ -161,9 +182,8 @@ class SwitchDriver(ABC):
             return None, f"Only read-only commands starting with {verbs} are allowed."
         if len(words) < 2:
             return None, "Specify what to show, e.g. 'show interface status'."
-        lowered = head.strip().lower()
         for blocked in (*ALWAYS_BLOCKED_READS, *self.blocked_read_commands):
-            if lowered.startswith(blocked):
+            if _matches_blocked(words, blocked):
                 return None, f"'{blocked}' is blocked by this server."
         for pipe in pipes:
             pw = pipe.strip().split(maxsplit=1)

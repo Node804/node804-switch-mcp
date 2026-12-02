@@ -1,27 +1,9 @@
-# node804-switch
+# node804-switch-mcp
 
 A token-efficient, **read-only** [Model Context Protocol](https://modelcontextprotocol.io)
 server for **network switches**. Vendors (and product lines within a vendor)
 run different operating systems, so the server is built around **pluggable
 per-OS drivers**: one MCP per device class, one driver per switch OS.
-
-| Driver | Switches |
-|---|---|
-| `fsos` | FS.com S5850 / **S5850C** / S5460C / S8050 (Centec-based FSOS) |
-| `arubaos-switch` | HPE/Aruba ArubaOS-Switch (ProCurve heritage): 5400R zl2, 3810, 2930F/M, 2540 |
-| `aoscx` | HPE Aruba Networking AOS-CX: CX 6000, 6100, 6200F (incl. stacks), 6300 |
-
-Because every switch is in one server, the fleet tools (`find_host`,
-`get_topology`, `get_fleet_summary`) work across vendors, e.g. tracing a MAC
-from an FS server-rack switch through an Aruba core to a CX closet port.
-
-Formerly `node804-fs-switch` / `fs-switch-mcp`. Old `FS_*` environment
-variables still work, and the first run copies `~/.config/fs-switch-mcp` and
-the `fs-switch-mcp` keychain entries to the new names.
-
-Part of the Node804 MCP suite; shares
-[`node804-mcp-toolkit`](../mcp-toolkit-py) for RBAC, TLS, audit, and response
-shaping, and mirrors the conventions of `node804-hpe-msa` and `node804-panos-mcp`.
 
 ## Architecture
 
@@ -62,6 +44,17 @@ No tool changes are needed.
 
 Every switch gets **our driver if we have one for its OS**, and **Netmiko**
 (175+ device types) otherwise.
+
+| Driver | Switches |
+|---|---|
+| `fsos` | FS.com S5850 / **S5850C** / S5460C / S8050 (Centec-based FSOS) |
+| `arubaos-switch` | HPE/Aruba ArubaOS-Switch (ProCurve heritage): 5400R zl2, 3810, 2930F/M, 2540 |
+| `aoscx` | HPE Aruba Networking AOS-CX: CX 6000, 6100, 6200F (incl. stacks), 6300 |
+
+Because every switch is in one server, the fleet tools (`find_host`,
+`get_topology`, `get_fleet_summary`) work across vendors, e.g. tracing a MAC
+from an FS server-rack switch through an Aruba core to a CX closet port.
+
 
 | A switch is added with... | It gets |
 |---|---|
@@ -319,6 +312,17 @@ alarm limit, and log severities are read in both FSOS 3.3 (`-err:`) and 3.0
 * Read-only today. The RPC API can run config commands, so a gated
   `SWITCH_MODE=standard` write surface (port enable/disable, descriptions, VLAN
   membership) is a possible next step.
+
+
+
+Formerly `node804-fs-switch` / `fs-switch-mcp`. Old `FS_*` environment
+variables still work, and the first run copies `~/.config/fs-switch-mcp` and
+the `fs-switch-mcp` keychain entries to the new names.
+
+Part of the Node804 MCP suite; shares
+[`node804-mcp-toolkit`](../mcp-toolkit-py) for RBAC, TLS, audit, and response
+shaping, and mirrors the conventions of `node804-hpe-msa` and `node804-panos-mcp`.
+
 
 ## Development
 

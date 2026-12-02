@@ -47,6 +47,8 @@ SECRETS = [
     ("Community Name : public", "public"),
     ("  Auth Password = s3cr3tPW", "s3cr3tPW"),
     ("Pre-shared key: abc123", "abc123"),
+    # a secret followed by ':' must still be masked (fourth review)
+    ("snmp-server community public : ro", "public"),
 ]
 
 
@@ -65,7 +67,6 @@ def test_secrets_are_masked(line: str, secret: str) -> None:
         "Admin Key   : 0",
         "ip ssh key-size 2048",
         "key 1",  # key-chain id alone on its line
-        "Key Chain : mychain",  # a chain name, not a secret
     ],
 )
 def test_non_secrets_are_left_alone(line: str) -> None:
@@ -125,6 +126,11 @@ def test_matches_never_cross_a_line_break() -> None:
         "show snmp community",
         "show crypto key",
         "show tech all",
+        # CLI abbreviations must not slip past (fourth review)
+        "show snm",
+        "show snmp-s",
+        "show cry key",
+        "show te",
     ],
 )
 @pytest.mark.parametrize("platform", ["fsos", "arubaos-switch", "aoscx", "netmiko:cisco_ios"])
@@ -139,3 +145,12 @@ def test_display_vendors_refuse_snmp_too() -> None:
     driver = get_driver("huawei")
     assert driver is not None
     assert driver.validate_read_command("display snmp-agent community")[0] is None
+
+
+@pytest.mark.parametrize(
+    "command", ["show sntp", "show system", "show telnet", "show lacp", "show running-config"]
+)
+def test_similar_commands_are_still_allowed(command: str) -> None:
+    driver = get_driver("arubaos-switch")
+    assert driver is not None
+    assert driver.validate_read_command(command)[0] == command

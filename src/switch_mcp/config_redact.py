@@ -28,11 +28,13 @@ MASK: Final = "<redacted>"
 _SP: Final = r"[ \t]+"  # never let a match run across a line break
 # A value is never a separator (":" in "Admin Key : 0"), the next keyword of an
 # SNMPv3 line ("auth sha auth-pass ciphertext X"), or an algorithm name.
-# Matched atomically (possessive) and never a label word that is itself followed
-# by ':' / '=' ("Community Name : x" -> the value is x, not "Name").
+# The token after a secret keyword is always masked, even when it is followed by
+# ':' or '='. In "Community Name : public" that also masks the label word "Name"
+# (the label rule masks "public"); skipping such tokens instead would let
+# "community public : ro" leak "public". Cosmetic loss beats a leak.
 _VALUE: Final = (
     r"(?![:|=]|(?:auth|priv)-pass|(?:sha\d*|md5|aes\d*|3?des|hmac-\S+)\b)"
-    r'("[^"]*"|\S++)(?![ \t]*[:=])'
+    r'("[^"]*"|\S+)'
 )
 _TYPE: Final = (
     r"(?:(?:\d{1,2}|sha\d*|md5|des|3des|aes\d*|hmac-sha\d*|ciphertext|plaintext|encrypted|hashed)"
