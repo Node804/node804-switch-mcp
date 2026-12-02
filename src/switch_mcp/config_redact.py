@@ -28,7 +28,12 @@ MASK: Final = "<redacted>"
 _SP: Final = r"[ \t]+"  # never let a match run across a line break
 # A value is never a separator (":" in "Admin Key : 0"), the next keyword of an
 # SNMPv3 line ("auth sha auth-pass ciphertext X"), or an algorithm name.
-_VALUE: Final = r'(?![:|=]|(?:auth|priv)-pass|(?:sha\d*|md5|aes\d*|3?des|hmac-\S+)\b)("[^"]*"|\S+)'
+# Matched atomically (possessive) and never a label word that is itself followed
+# by ':' / '=' ("Community Name : x" -> the value is x, not "Name").
+_VALUE: Final = (
+    r"(?![:|=]|(?:auth|priv)-pass|(?:sha\d*|md5|aes\d*|3?des|hmac-\S+)\b)"
+    r'("[^"]*"|\S++)(?![ \t]*[:=])'
+)
 _TYPE: Final = (
     r"(?:(?:\d{1,2}|sha\d*|md5|des|3des|aes\d*|hmac-sha\d*|ciphertext|plaintext|encrypted|hashed)"
     + _SP
@@ -36,10 +41,20 @@ _TYPE: Final = (
 )
 
 _RULES: Final[tuple[re.Pattern[str], ...]] = (
-    # ArubaOS-Switch: password manager user-name admin sha1 <hash>
+    # ArubaOS-Switch: password manager user-name admin sha1 <hash> (anywhere on a line,
+    # e.g. inside other show output, not only at its start).
     re.compile(
-        rf"(?im)^([ \t]*password{_SP}(?:manager|operator|port-access)\b"
-        rf"(?:{_SP}user-name{_SP}\S+)?{_SP}(?:(?:sha1|sha256|plaintext){_SP})?)(\S+)"
+        rf"(?i)((?<![\w-])password{_SP}(?:manager|operator|port-access)\b"
+        rf"(?:{_SP}user-name{_SP}\S+)?+{_SP}(?:(?:sha1|sha256|plaintext){_SP})?+)"
+        rf"(?!{MASK})(\S+)"
+    ),
+    # 'label : value' / 'label = value' where the label names a secret (show output,
+    # e.g. "Community Name : public", "Auth Password = x"). Everything after the
+    # separator to end of line is hidden.
+    re.compile(
+        r"(?im)^([ \t]*[\w ()/.-]*?\b(?:community|password|passphrase|secret|"
+        r"pre-shared[ -]key|psk|auth(?:entication)?[ -]key|priv(?:acy)?[ -]key|key[ -]string)"
+        r"\b[\w ()/.-]*?[ \t]*[:=][ \t]*)(?!<redacted>)(\S.*?)[ \t]*$"
     ),
     # '<something>-key <id> <alg> [type] <value>': NTP / OSPF / routing auth keys
     # (ntp authentication-key 1 md5 X, ip ospf message-digest-key 1 md5 X).
@@ -61,16 +76,25 @@ _RULES: Final[tuple[re.Pattern[str], ...]] = (
         rf"(?!(?:manager|operator|port-access)\b){_TYPE}){_VALUE}"
     ),
 )
-# Bare 'key <value>' (not part of a hyphenated keyword): hidden unless the value
-# is a short bare number with no type token (LACP keys, key-chain ids).
+# Bare 'key <value>' (not part of a hyphenated keyword): hidden by default. The only
+# exception is a short bare number in a known ID context: a key-chain entry alone on
+# its line ("key 1") or a LACP key ("lacp key 10", "admin key 0"). A numeric RADIUS /
+# TACACS key ("radius-server host x key 1234") is still masked.
 _KEY_RULE: Final = re.compile(rf"(?i)((?<![\w-])key{_SP}{_TYPE}){_VALUE}")
+_ID_CONTEXT: Final = frozenset({"lacp", "admin", "oper", "actor", "partner", "port"})
 
 
 def _mask_key(m: re.Match[str]) -> str:
     value = m.group(2)
     typed = m.group(1).strip().lower() != "key"
     if value.isdigit() and len(value) <= 5 and not typed:
-        return m.group(0)
+        line_start = m.string.rfind("\n", 0, m.start()) + 1
+        line_end = m.string.find("\n", m.end())
+        before = m.string[line_start : m.start()].split()
+        rest = m.string[m.end() : None if line_end < 0 else line_end].strip()
+        alone = not before and not rest  # "key 1" in a key chain
+        if alone or (before and before[-1].lower() in _ID_CONTEXT):
+            return m.group(0)
     return f"{m.group(1)}{MASK}"
 
 

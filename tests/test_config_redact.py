@@ -40,6 +40,13 @@ SECRETS = [
     ("ip ospf message-digest-key 1 md5 0SPFpw", "0SPFpw"),
     ("ntp authentication-key 2 sha1 plaintext AbCdEf", "AbCdEf"),
     ("ntp authentication key-id 1 authentication-mode md5 key-value plaintext Ntp9w", "Ntp9w"),
+    # third security review: mid-line Aruba hash, numeric RADIUS key, 'label : value'
+    ("  user x  password manager user-name admin sha1 0123abcd", "0123abcd"),
+    ("radius-server host 10.0.0.5 key 1234", "1234"),
+    ("tacacs-server host 10.0.0.6 key 99", " 99"),
+    ("Community Name : public", "public"),
+    ("  Auth Password = s3cr3tPW", "s3cr3tPW"),
+    ("Pre-shared key: abc123", "abc123"),
 ]
 
 
@@ -57,6 +64,8 @@ def test_secrets_are_masked(line: str, secret: str) -> None:
         "lacp key 10",
         "Admin Key   : 0",
         "ip ssh key-size 2048",
+        "key 1",  # key-chain id alone on its line
+        "Key Chain : mychain",  # a chain name, not a secret
     ],
 )
 def test_non_secrets_are_left_alone(line: str) -> None:
@@ -106,3 +115,27 @@ async def test_run_show_command_escape_hatch_is_redacted(fake: Any) -> None:  # 
 def test_matches_never_cross_a_line_break() -> None:
     text = "\n".join(["password", "hostname lab", "enable secret", "snmp-server location TR1"])
     assert redact_config(text) == text
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "show snmp-server",
+        "show snmpv3 user",
+        "show snmp community",
+        "show crypto key",
+        "show tech all",
+    ],
+)
+@pytest.mark.parametrize("platform", ["fsos", "arubaos-switch", "aoscx", "netmiko:cisco_ios"])
+def test_credential_listing_commands_are_refused_everywhere(platform: str, command: str) -> None:
+    driver = get_driver(platform)
+    assert driver is not None
+    cmd, err = driver.validate_read_command(command)
+    assert cmd is None and err
+
+
+def test_display_vendors_refuse_snmp_too() -> None:
+    driver = get_driver("huawei")
+    assert driver is not None
+    assert driver.validate_read_command("display snmp-agent community")[0] is None

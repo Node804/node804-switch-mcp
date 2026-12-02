@@ -92,6 +92,17 @@ class Identity:
 # Read-only command gate shared by every driver. A command is a verb from the
 # driver's ``read_verbs`` followed by safe tokens, optionally piped into one
 # of the driver's ``pipe_filters``. No ';', newlines, redirects, or other verbs.
+# Refused on every platform, ours and Netmiko's: these print credential tables
+# (SNMP communities / v3 users, crypto keys) or everything at once (tech dumps) in
+# layouts no regex can reliably redact.
+ALWAYS_BLOCKED_READS: Final = (
+    "show snmp",
+    "display snmp",
+    "show crypto",
+    "display crypto",
+    "show tech",
+    "display diagnostic-information",
+)
 _SAFE_CHARS_RE: Final = re.compile(r"^[A-Za-z0-9 _./:,()\-|\"*@+]+$")
 
 
@@ -151,7 +162,7 @@ class SwitchDriver(ABC):
         if len(words) < 2:
             return None, "Specify what to show, e.g. 'show interface status'."
         lowered = head.strip().lower()
-        for blocked in self.blocked_read_commands:
+        for blocked in (*ALWAYS_BLOCKED_READS, *self.blocked_read_commands):
             if lowered.startswith(blocked):
                 return None, f"'{blocked}' is blocked by this server."
         for pipe in pipes:
