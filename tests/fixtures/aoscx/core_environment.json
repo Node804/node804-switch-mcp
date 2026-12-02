@@ -1,0 +1,448 @@
+{
+ "chassis,1": {
+  "fans": {
+   "System-1/1/1": {
+    "direction": "l2b",
+    "name": "System-1/1/1",
+    "product_info": {
+     "device_version": "N/A",
+     "serial_number": "N/A"
+    },
+    "rpm": 4128,
+    "speed": "slow",
+    "status": "ok"
+   },
+   "System-1/1/2": {
+    "direction": "l2b",
+    "name": "System-1/1/2",
+    "product_info": {
+     "device_version": "N/A",
+     "serial_number": "N/A"
+    },
+    "rpm": 4132,
+    "speed": "slow",
+    "status": "ok"
+   },
+   "System-1/1/3": {
+    "direction": "l2b",
+    "name": "System-1/1/3",
+    "product_info": {
+     "device_version": "N/A",
+     "serial_number": "N/A"
+    },
+    "rpm": 4130,
+    "speed": "slow",
+    "status": "ok"
+   }
+  },
+  "name": "1",
+  "power_supplies": {
+   "1/1": {
+    "characteristics": {
+     "instantaneous_power": 0,
+     "maximum_power": 200
+    },
+    "identity": {
+     "airflow": "",
+     "description": "Aruba 12VDC 200W PS",
+     "hardware_rev": "N/A",
+     "input_voltage_high": 240,
+     "input_voltage_low": 100,
+     "model_number": "N/A",
+     "product_name": "N/A",
+     "serial_number": "N/A",
+     "voltage_type": "AC"
+    },
+    "name": "1/1",
+    "redundant_psu": [],
+    "statistics": {
+     "failures": 0,
+     "warnings": 0
+    },
+    "status": "ok"
+   }
+  },
+  "state": "ready",
+  "temp_sensors": {},
+  "thermal_state": "safe",
+  "type": "chassis"
+ },
+ "chassis,2": {
+  "fans": {
+   "System-2/1/1": {
+    "direction": "l2b",
+    "name": "System-2/1/1",
+    "product_info": {
+     "device_version": "N/A",
+     "serial_number": "N/A"
+    },
+    "rpm": 4108,
+    "speed": "slow",
+    "status": "ok"
+   },
+   "System-2/1/2": {
+    "direction": "l2b",
+    "name": "System-2/1/2",
+    "product_info": {
+     "device_version": "N/A",
+     "serial_number": "N/A"
+    },
+    "rpm": 4174,
+    "speed": "slow",
+    "status": "ok"
+   },
+   "System-2/1/3": {
+    "direction": "l2b",
+    "name": "System-2/1/3",
+    "product_info": {
+     "device_version": "N/A",
+     "serial_number": "N/A"
+    },
+    "rpm": 4185,
+    "speed": "slow",
+    "status": "ok"
+   }
+  },
+  "name": "2",
+  "power_supplies": {
+   "2/1": {
+    "characteristics": {
+     "instantaneous_power": 0,
+     "maximum_power": 200
+    },
+    "identity": {
+     "airflow": "",
+     "description": "Aruba 12VDC 200W PS",
+     "hardware_rev": "N/A",
+     "input_voltage_high": 240,
+     "input_voltage_low": 100,
+     "model_number": "N/A",
+     "product_name": "N/A",
+     "serial_number": "N/A",
+     "voltage_type": "AC"
+    },
+    "name": "2/1",
+    "redundant_psu": [],
+    "statistics": {
+     "failures": 0,
+     "warnings": 0
+    },
+    "status": "ok"
+   }
+  },
+  "state": "ready",
+  "temp_sensors": {},
+  "thermal_state": "safe",
+  "type": "chassis"
+ },
+ "chassis,3": {
+  "fans": {},
+  "name": "3",
+  "power_supplies": {},
+  "state": "empty",
+  "temp_sensors": {},
+  "thermal_state": null,
+  "type": "chassis"
+ },
+ "fan_tray,1/1": {
+  "fans": {},
+  "name": "1/1",
+  "power_supplies": {},
+  "state": "empty",
+  "temp_sensors": {},
+  "thermal_state": null,
+  "type": "fan_tray"
+ },
+ "line_card,1/1": {
+  "fans": {},
+  "name": "1/1",
+  "power_supplies": {},
+  "state": "ready",
+  "temp_sensors": {
+   "1/1-PHY-01-08": {
+    "fan_state": null,
+    "location": "External phy ports 1 to 8",
+    "max": 51000,
+    "min": 39000,
+    "name": "1/1-PHY-01-08",
+    "status": "normal",
+    "temperature": 47000
+   },
+   "1/1-PHY-09-16": {
+    "fan_state": null,
+    "location": "External phy ports 9 to 16",
+    "max": 49000,
+    "min": 39000,
+    "name": "1/1-PHY-09-16",
+    "status": "normal",
+    "temperature": 46000
+   },
+   "1/1-PHY-17-24": {
+    "fan_state": null,
+    "location": "External phy ports 17 to 24",
+    "max": 54000,
+    "min": 36000,
+    "name": "1/1-PHY-17-24",
+    "status": "normal",
+    "temperature": 47000
+   },
+   "1/1-Switch-ASIC-Internal": {
+    "fan_state": null,
+    "location": "asic",
+    "max": 59500,
+    "min": 38875,
+    "name": "1/1-Switch-ASIC-Internal",
+    "status": "normal",
+    "temperature": 56125
+   }
+  },
+  "thermal_state": "safe",
+  "type": "line_card"
+ },
+ "line_card,2/1": {
+  "fans": {},
+  "name": "2/1",
+  "power_supplies": {},
+  "state": "ready",
+  "temp_sensors": {
+   "2/1-PHY-01-08": {
+    "fan_state": null,
+    "location": "External phy ports 1 to 8",
+    "max": 48000,
+    "min": 38000,
+    "name": "2/1-PHY-01-08",
+    "status": "normal",
+    "temperature": 45000
+   },
+   "2/1-PHY-09-16": {
+    "fan_state": null,
+    "location": "External phy ports 9 to 16",
+    "max": 47000,
+    "min": 38000,
+    "name": "2/1-PHY-09-16",
+    "status": "normal",
+    "temperature": 43000
+   },
+   "2/1-PHY-17-24": {
+    "fan_state": null,
+    "location": "External phy ports 17 to 24",
+    "max": 49000,
+    "min": 36000,
+    "name": "2/1-PHY-17-24",
+    "status": "normal",
+    "temperature": 45000
+   },
+   "2/1-Switch-ASIC-Internal": {
+    "fan_state": null,
+    "location": "asic",
+    "max": 58375,
+    "min": 39750,
+    "name": "2/1-Switch-ASIC-Internal",
+    "status": "normal",
+    "temperature": 54250
+   }
+  },
+  "thermal_state": "safe",
+  "type": "line_card"
+ },
+ "management_module,1/1": {
+  "fans": {},
+  "name": "1/1",
+  "power_supplies": {},
+  "state": "ready",
+  "temp_sensors": {
+   "1/1-CPU": {
+    "fan_state": null,
+    "location": "cpu",
+    "max": 52687,
+    "min": 41312,
+    "name": "1/1-CPU",
+    "status": "normal",
+    "temperature": 48875
+   },
+   "1/1-CPU-Zone-0": {
+    "fan_state": null,
+    "location": "Near DDR Controller",
+    "max": 52000,
+    "min": 40000,
+    "name": "1/1-CPU-Zone-0",
+    "status": "normal",
+    "temperature": 48000
+   },
+   "1/1-CPU-Zone-1": {
+    "fan_state": null,
+    "location": "Near SerDes",
+    "max": 52000,
+    "min": 40000,
+    "name": "1/1-CPU-Zone-1",
+    "status": "normal",
+    "temperature": 49000
+   },
+   "1/1-CPU-Zone-2": {
+    "fan_state": null,
+    "location": "Near Frame Manager",
+    "max": 51000,
+    "min": 40000,
+    "name": "1/1-CPU-Zone-2",
+    "status": "normal",
+    "temperature": 49000
+   },
+   "1/1-CPU-Zone-3": {
+    "fan_state": null,
+    "location": "Near ARM A72 Core",
+    "max": 52000,
+    "min": 40000,
+    "name": "1/1-CPU-Zone-3",
+    "status": "normal",
+    "temperature": 49000
+   },
+   "1/1-CPU-Zone-4": {
+    "fan_state": null,
+    "location": "SEC",
+    "max": 52000,
+    "min": 40000,
+    "name": "1/1-CPU-Zone-4",
+    "status": "normal",
+    "temperature": 49000
+   },
+   "1/1-DDR": {
+    "fan_state": null,
+    "location": "ddr4-rdimm",
+    "max": 36500,
+    "min": 28000,
+    "name": "1/1-DDR",
+    "status": "normal",
+    "temperature": 35000
+   },
+   "1/1-DDR-Inlet": {
+    "fan_state": null,
+    "location": "Near PSU",
+    "max": 31062,
+    "min": 24437,
+    "name": "1/1-DDR-Inlet",
+    "status": "normal",
+    "temperature": 29187
+   },
+   "1/1-Inlet-Air": {
+    "fan_state": null,
+    "location": "inlet-air",
+    "max": 27500,
+    "min": 18625,
+    "name": "1/1-Inlet-Air",
+    "status": "normal",
+    "temperature": 23250
+   },
+   "1/1-Switch-ASIC-Remote": {
+    "fan_state": null,
+    "location": "asic",
+    "max": 60500,
+    "min": 30500,
+    "name": "1/1-Switch-ASIC-Remote",
+    "status": "normal",
+    "temperature": 57250
+   }
+  },
+  "thermal_state": "safe",
+  "type": "management_module"
+ },
+ "management_module,2/1": {
+  "fans": {},
+  "name": "2/1",
+  "power_supplies": {},
+  "state": "ready",
+  "temp_sensors": {
+   "2/1-CPU": {
+    "fan_state": null,
+    "location": "cpu",
+    "max": 53812,
+    "min": 42750,
+    "name": "2/1-CPU",
+    "status": "normal",
+    "temperature": 47250
+   },
+   "2/1-CPU-Zone-0": {
+    "fan_state": null,
+    "location": "Near DDR Controller",
+    "max": 51000,
+    "min": 42000,
+    "name": "2/1-CPU-Zone-0",
+    "status": "normal",
+    "temperature": 49000
+   },
+   "2/1-CPU-Zone-1": {
+    "fan_state": null,
+    "location": "Near SerDes",
+    "max": 50000,
+    "min": 42000,
+    "name": "2/1-CPU-Zone-1",
+    "status": "normal",
+    "temperature": 49000
+   },
+   "2/1-CPU-Zone-2": {
+    "fan_state": null,
+    "location": "Near Frame Manager",
+    "max": 50000,
+    "min": 41000,
+    "name": "2/1-CPU-Zone-2",
+    "status": "normal",
+    "temperature": 49000
+   },
+   "2/1-CPU-Zone-3": {
+    "fan_state": null,
+    "location": "Near ARM A72 Core",
+    "max": 50000,
+    "min": 42000,
+    "name": "2/1-CPU-Zone-3",
+    "status": "normal",
+    "temperature": 49000
+   },
+   "2/1-CPU-Zone-4": {
+    "fan_state": null,
+    "location": "SEC",
+    "max": 50000,
+    "min": 42000,
+    "name": "2/1-CPU-Zone-4",
+    "status": "normal",
+    "temperature": 49000
+   },
+   "2/1-DDR": {
+    "fan_state": null,
+    "location": "ddr4-rdimm",
+    "max": 38500,
+    "min": 32000,
+    "name": "2/1-DDR",
+    "status": "normal",
+    "temperature": 36000
+   },
+   "2/1-DDR-Inlet": {
+    "fan_state": null,
+    "location": "Near PSU",
+    "max": 31937,
+    "min": 24562,
+    "name": "2/1-DDR-Inlet",
+    "status": "normal",
+    "temperature": 28937
+   },
+   "2/1-Inlet-Air": {
+    "fan_state": null,
+    "location": "inlet-air",
+    "max": 28000,
+    "min": 19000,
+    "name": "2/1-Inlet-Air",
+    "status": "normal",
+    "temperature": 23500
+   },
+   "2/1-Switch-ASIC-Remote": {
+    "fan_state": null,
+    "location": "asic",
+    "max": 59625,
+    "min": 41312,
+    "name": "2/1-Switch-ASIC-Remote",
+    "status": "normal",
+    "temperature": 55437
+   }
+  },
+  "thermal_state": "safe",
+  "type": "management_module"
+ }
+}

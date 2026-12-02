@@ -1,0 +1,23 @@
+ Status and Counters - Port Counters for port E1                      
+
+  Name  : MLAG to LF-TR1-Rack2-SW1-Left                                   
+  MAC Address      : 941882-f7957f
+  Link Status      : Up  
+  Totals (Since boot or last clear) :                                    
+   Bytes Rx        : 3,732,964,827        Bytes Tx        : 3,027,910,265       
+   Unicast Rx      : 1,748,456,975        Unicast Tx      : 2,554,140,305       
+   Bcast/Mcast Rx  : 420,775,341          Bcast/Mcast Tx  : 983,134,931         
+  Errors (Since boot or last clear) :                                    
+   FCS Rx          : 1                    Drops Tx        : 1636                
+   Alignment Rx    : 0                    Collisions Tx   : 0                   
+   Runts Rx        : 0                    Late Colln Tx   : 0                   
+   Giants Rx       : 0                    Excessive Colln : 0                   
+   Total Rx Errors : 1                    Deferred Tx     : 0                   
+  Others (Since boot or last clear) :                                    
+   Discard Rx      : 4,940,072            Out Queue Len   : 0                   
+   Unknown Protos  : 0                    
+  Rates (5 minute weighted average) :
+   Total Rx(Kbps) : 61,008                 Total Tx(Kbps) : 72,992              
+   Unicast Rx (Pkts/sec) : 1,863          Unicast Tx (Pkts/sec) : 3,312        
+   B/Mcast Rx (Pkts/sec) : 8              B/Mcast Tx (Pkts/sec) : 27           
+   Utilization Rx  : 00.61 %		  Utilization Tx  : 00.72 %

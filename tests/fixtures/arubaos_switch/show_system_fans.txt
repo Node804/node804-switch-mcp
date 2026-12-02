@@ -1,0 +1,12 @@
+Fan Information
+  Num  | State       | Failures 
+-------+-------------+----------
+Fan-1  | Fan OK      |   0 
+Fan-2  | Fan OK      |   0 
+Fan-3  | Fan OK      |   0 
+Fan-4  | Fan OK      |   0 
+Fan-5  | Fan OK      |   0 
+Fan-6  | Fan OK      |   0 
+
+0 / 6 Fans in Failure State
+0 / 6 Fans have been in Failure State

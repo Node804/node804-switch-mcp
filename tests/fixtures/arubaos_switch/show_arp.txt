@@ -1,0 +1,31 @@
+ IP ARP table
+
+  IP Address       MAC Address       Type    Port
+  ---------------  ----------------- ------- ----
+  172.31.1.2       60152b-a62610     dynamic F8  
+  172.31.1.15      8c367a-032a6d     dynamic F8  
+  172.31.1.16      005056-b706ae     dynamic Trk1
+  172.31.1.43      649d99-33f6e4     dynamic Trk1
+  172.31.1.44      649d99-353d76     dynamic Trk1
+  172.31.1.96      cc38d0-facfe5     dynamic D24 
+  172.31.1.97      cc38d0-d06731     dynamic D24 
+  172.31.1.201     1c98ec-fda500     dynamic F8  
+  172.31.2.11      ec6794-19ccc0     dynamic B23 
+  172.31.2.12      ec6794-194a80     dynamic F8  
+  172.31.2.13      ec6794-193c80     dynamic F8  
+  172.31.2.21      ec6794-190c80     dynamic A24 
+  172.31.2.22      e4de40-286d80     dynamic A24 
+  172.31.2.31      ec6794-195ac0     dynamic A22 
+  172.31.2.32      e4de40-276740     dynamic A22 
+  172.31.2.42      a0a001-fccb80     dynamic D22 
+  172.31.2.51      e4de40-2dd180     dynamic A21 
+  172.31.2.61      e4de40-290100     dynamic B23 
+  172.31.2.62      ec6794-195a00     dynamic B23 
+  172.31.2.72      d4e053-5388c0     dynamic D23 
+  172.31.2.81      e4de40-2c4cc0     dynamic D21 
+  172.31.2.91      649d99-34ae83     dynamic A23 
+  172.31.2.101     ec6794-1a3940     dynamic D24 
+  172.31.3.11      4cd587-d870c0     dynamic A19 
+  172.31.3.13      649d99-34ae85     dynamic B23 
+  172.31.3.14      30f65d-c72e40     dynamic A21 
+  10.31.3.4        60152b-a62614     dynamic F8  

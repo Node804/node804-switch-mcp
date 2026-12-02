@@ -1,0 +1,53 @@
+ Status and Counters - VLAN Information - for ports A1
+
+  VLAN ID Name                 | Status     Voice Jumbo Mode    
+  ------- -------------------- + ---------- ----- ----- --------
+  1       DEFAULT_VLAN         | Port-based No    No    Untagged
+  20      dmz                  | Port-based No    No    Tagged  
+ 
+ Status and Counters - VLAN Information - for ports A2
+
+  VLAN ID Name                 | Status     Voice Jumbo Mode    
+  ------- -------------------- + ---------- ----- ----- --------
+  1       DEFAULT_VLAN         | Port-based No    No    Untagged
+ 
+ Status and Counters - VLAN Information - for ports B13
+
+  Port name: ASA Inside
+  VLAN ID Name                 | Status     Voice Jumbo Mode    
+  ------- -------------------- + ---------- ----- ----- --------
+  3       PA-WAN               | Port-based No    No    Untagged
+ 
+ Status and Counters - VLAN Information - for ports F8
+
+  Port name: Link to LAF-5406Rzl2 Core-2
+  VLAN ID Name                 | Status     Voice Jumbo Mode    
+  ------- -------------------- + ---------- ----- ----- --------
+  1       DEFAULT_VLAN         | Port-based No    No    Untagged
+  2       SDWAN                | Port-based No    No    Tagged  
+  3       PA-WAN               | Port-based No    No    Tagged  
+  4       PINET                | Port-based No    No    Tagged  
+  5       FrontierFiber        | Port-based No    No    Tagged  
+  10      PDS                  | Port-based No    No    Tagged  
+  12      Voice                | Port-based Yes   No    Tagged  
+  14      SAN                  | Port-based No    Yes   Tagged  
+  15      HA                   | Port-based No    No    Tagged  
+  20      dmz                  | Port-based No    No    Tagged  
+  30      InternetEgress       | Port-based No    No    Tagged  
+  96      OT Network           | Port-based No    No    Tagged  
+  99      ReaWiFi              | Port-based No    No    Tagged  
+  100     WiFiAPMGMT           | Port-based No    No    Tagged  
+  2999    Guest Network        | Port-based No    No    Tagged  
+ 
+ Status and Counters - VLAN Information - for ports Trk1
+
+  VLAN ID Name                 | Status     Voice Jumbo Mode    
+  ------- -------------------- + ---------- ----- ----- --------
+  1       DEFAULT_VLAN         | Port-based No    No    Untagged
+  5       FrontierFiber        | Port-based No    No    Tagged  
+  10      PDS                  | Port-based No    No    Tagged  
+  14      SAN                  | Port-based No    Yes   Tagged  
+  15      HA                   | Port-based No    No    Tagged  
+  20      dmz                  | Port-based No    No    Tagged  
+  96      OT Network           | Port-based No    No    Tagged  
+ 

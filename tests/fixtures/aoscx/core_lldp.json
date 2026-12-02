@@ -1,0 +1,235 @@
+{
+ "1/1/27": {
+  "94:18:82:f7:85:00,120": {
+   "chassis_id": "94:18:82:f7:85:00",
+   "dcbx_cee_status": {},
+   "eee_lastchange": "",
+   "mac_addr": "94:18:82:f7:95:88",
+   "med_network_policy": {},
+   "neighbor_info": {
+    "chassis_capability_available": "Bridge, Router",
+    "chassis_capability_enabled": "Bridge, Router",
+    "chassis_description": "HP J9850A Switch 5406Rzl2, revision KB.16.01.0007, ROM KB.16.01.0006 (/ws/swbuildm/rel_richmond_qaoff/code/build/bom(swbuildm_rel_richmond_qaoff_rel_richmond))",
+    "chassis_id_len": "6",
+    "chassis_id_subtype": "link_local_addr",
+    "chassis_index": "1",
+    "chassis_name": "LAF-5406Rzl2 Core-1",
+    "chassis_protocol": "LLDP",
+    "chassis_refcount": "1",
+    "chassis_ttl": "120",
+    "eee_wake_time_fallback": 0,
+    "eee_wake_time_rx": 0,
+    "eee_wake_time_rx_echo": 0,
+    "eee_wake_time_tx": 0,
+    "eee_wake_time_tx_echo": 0,
+    "macphy_autoneg_advertised": "1000 BASE_XFD",
+    "macphy_autoneg_enabled": "1",
+    "macphy_autoneg_support": "1",
+    "macphy_mau_type": "1000 BASESXFD",
+    "mgmt_iface_list": "0",
+    "mgmt_iface_oid_list": "0",
+    "mgmt_ip_list": "172.31.1.200",
+    "port_description": "D24",
+    "port_hidden_in": "0",
+    "port_hidden_out": "0",
+    "port_id_len": "3",
+    "port_id_subtype": "local",
+    "port_lastchange": "67af5ecd",
+    "port_lastupdate": "6b059cea",
+    "port_mfs": "0",
+    "port_protocol": "LLDP",
+    "port_pvid": "1",
+    "power_allocated": 0.0,
+    "power_allocated_pair_a": 0.0,
+    "power_allocated_pair_b": 0.0,
+    "power_requested": 0.0,
+    "power_requested_pair_a": 0.0,
+    "power_requested_pair_b": 0.0,
+    "power_supported": 0.0,
+    "remote_index": 1
+   },
+   "neighbor_info_organizational": {
+    "1": {
+     "oui": "0080c2",
+     "oui_data": "0001",
+     "oui_subtype": 1
+    },
+    "2": {
+     "oui": "00120f",
+     "oui_data": "030004001a",
+     "oui_subtype": 1
+    },
+    "3": {
+     "oui": "00120f",
+     "oui_data": "010101",
+     "oui_subtype": 2
+    }
+   },
+   "port_id": "120"
+  }
+ },
+ "2/1/22": {
+  "PF5KM2SW,f8:ce:72:3f:c4:e3": {
+   "chassis_id": "PF5KM2SW",
+   "dcbx_cee_status": {},
+   "eee_lastchange": "",
+   "mac_addr": "f8:ce:72:3f:c4:e3",
+   "med_network_policy": {},
+   "neighbor_info": {
+    "chassis_capability_available": " ",
+    "chassis_capability_enabled": " ",
+    "chassis_description": "",
+    "chassis_id_len": "8",
+    "chassis_id_subtype": "local",
+    "chassis_index": "86",
+    "chassis_name": "",
+    "chassis_protocol": "LLDP",
+    "chassis_refcount": "1",
+    "chassis_ttl": "3601",
+    "eee_wake_time_fallback": 0,
+    "eee_wake_time_rx": 0,
+    "eee_wake_time_rx_echo": 0,
+    "eee_wake_time_tx": 0,
+    "eee_wake_time_tx_echo": 0,
+    "macphy_autoneg_advertised": "1000 BASE_TFD",
+    "macphy_autoneg_enabled": "1",
+    "macphy_autoneg_support": "1",
+    "macphy_mau_type": " ",
+    "med_capabilities_enabled": "Capabilities",
+    "med_capabilities_supported": "Capabilities",
+    "med_device_class": "CLASS_I",
+    "port_description": "",
+    "port_hidden_in": "0",
+    "port_hidden_out": "0",
+    "port_id_len": "6",
+    "port_id_subtype": "link_local_addr",
+    "port_lastchange": "6b0499a7",
+    "port_lastupdate": "6b059c38",
+    "port_mfs": "0",
+    "port_protocol": "LLDP",
+    "power_allocated": 0.0,
+    "power_allocated_pair_a": 0.0,
+    "power_allocated_pair_b": 0.0,
+    "power_requested": 0.0,
+    "power_requested_pair_a": 0.0,
+    "power_requested_pair_b": 0.0,
+    "power_supported": 0.0,
+    "remote_index": 88
+   },
+   "neighbor_info_organizational": {
+    "1": {
+     "oui": "00120f",
+     "oui_data": "0300010000",
+     "oui_subtype": 1
+    },
+    "2": {
+     "oui": "0012bb",
+     "oui_data": "000101",
+     "oui_subtype": 1
+    }
+   },
+   "port_id": "f8:ce:72:3f:c4:e3"
+  }
+ },
+ "2/1/28": {
+  "ec:67:94:1a:39:40,1/1/49": {
+   "chassis_id": "ec:67:94:1a:39:40",
+   "dcbx_cee_status": {},
+   "eee_lastchange": "",
+   "mac_addr": "ec:67:94:1a:39:4f",
+   "med_network_policy": {},
+   "neighbor_info": {
+    "chassis_capability_available": "Bridge, Router",
+    "chassis_capability_enabled": "Bridge, Router",
+    "chassis_description": "HPE ANW R9Y03A  PL.10.15.0005",
+    "chassis_id_len": "6",
+    "chassis_id_subtype": "link_local_addr",
+    "chassis_index": "81",
+    "chassis_name": "LF-TR10-SW1",
+    "chassis_protocol": "LLDP",
+    "chassis_refcount": "1",
+    "chassis_ttl": "120",
+    "eee_wake_time_fallback": 0,
+    "eee_wake_time_rx": 0,
+    "eee_wake_time_rx_echo": 0,
+    "eee_wake_time_tx": 0,
+    "eee_wake_time_tx_echo": 0,
+    "macphy_autoneg_advertised": "1000 BASE_XFD",
+    "macphy_autoneg_enabled": "1",
+    "macphy_autoneg_support": "1",
+    "macphy_mau_type": "1000 BASELXFD",
+    "mgmt_iface_list": "16777217",
+    "mgmt_iface_oid_list": "1.3.6",
+    "mgmt_ip_list": "172.31.2.101",
+    "port_description": "Uplink to LF-TR1-CORE",
+    "port_hidden_in": "0",
+    "port_hidden_out": "0",
+    "port_id_len": "6",
+    "port_id_subtype": "if_name",
+    "port_lastchange": "6ae8de47",
+    "port_lastupdate": "6b059ce1",
+    "port_mfs": "1500",
+    "port_protocol": "LLDP",
+    "port_pvid": "1",
+    "power_allocated": 0.0,
+    "power_allocated_pair_a": 0.0,
+    "power_allocated_pair_b": 0.0,
+    "power_requested": 0.0,
+    "power_requested_pair_a": 0.0,
+    "power_requested_pair_b": 0.0,
+    "power_supported": 0.0,
+    "remote_index": 1,
+    "vlan_id_list": "1,10,96,2999",
+    "vlan_name_list": "DEFAULT_VLAN_1,PDS,OT,Guest"
+   },
+   "neighbor_info_organizational": {
+    "1": {
+     "oui": "0080c2",
+     "oui_data": "0001",
+     "oui_subtype": 1
+    },
+    "2": {
+     "oui": "0080c2",
+     "oui_data": "00010e44454641554c545f564c414e5f31",
+     "oui_subtype": 3
+    },
+    "3": {
+     "oui": "0080c2",
+     "oui_data": "000a03504453",
+     "oui_subtype": 3
+    },
+    "4": {
+     "oui": "0080c2",
+     "oui_data": "0060024f54",
+     "oui_subtype": 3
+    },
+    "5": {
+     "oui": "0080c2",
+     "oui_data": "0bb7054775657374",
+     "oui_subtype": 3
+    },
+    "6": {
+     "oui": "0080c2",
+     "oui_data": "0100000000",
+     "oui_subtype": 7
+    },
+    "7": {
+     "oui": "00120f",
+     "oui_data": "0300040018",
+     "oui_subtype": 1
+    },
+    "8": {
+     "oui": "00120f",
+     "oui_data": "05dc",
+     "oui_subtype": 4
+    },
+    "9": {
+     "oui": "883a30",
+     "oui_data": "0001",
+     "oui_subtype": 2
+    }
+   },
+   "port_id": "1/1/49"
+  }
+ }
+}

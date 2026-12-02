@@ -1,0 +1,115 @@
+Transceiver in A21
+   Interface Index    : 21  
+   Type               : 1000SX          
+   Model              : J4858B  
+   Connector Type     : LC                              
+   Wavelength         : 850nm                           
+   Transfer Distance  : 550m (50um), 300m (62.5um),                     
+   Diagnostic Support : DOM   
+   Serial Number      : PBE2WWL         
+
+ Status
+   Temperature : 44.140C         
+   Voltage     : 3.3196V         
+   Tx Bias     : 5.872mA         
+   Tx Power    : 0.2618mW, -5.821dBm     
+   Rx Power    : 0.2947mW, -5.306dBm     
+
+  Time Stamp    : Mon Nov 23 15:17:24 2026        
+
+Transceiver in A22
+   Interface Index    : 22  
+   Type               : 1000SX          
+   Model              : J4858B  
+   Connector Type     : LC                              
+   Wavelength         : 850nm                           
+   Transfer Distance  : 550m (50um), 300m (62.5um),                     
+   Diagnostic Support : DOM   
+   Serial Number      : PBE0EG8         
+
+ Status
+   Temperature : 44.859C         
+   Voltage     : 3.3082V         
+   Tx Bias     : 6.272mA         
+   Tx Power    : 0.2893mW, -5.386dBm     
+   Rx Power    : 0.2685mW, -5.710dBm     
+
+  Time Stamp    : Mon Nov 23 15:17:24 2026        
+
+Transceiver in A23
+   Interface Index    : 23  
+   Type               : 1000SX          
+   Model              : J4858C  
+   Connector Type     : LC                              
+   Wavelength         : 850nm                           
+   Transfer Distance  : 550m (50um), 300m (62.5um),                     
+   Diagnostic Support : None  
+   Serial Number      : EBLB730         
+
+Transceiver in A24
+   Interface Index    : 24  
+   Type               : 1000SX          
+   Model              : J4858C  
+   Connector Type     : LC                              
+   Wavelength         : 850nm                           
+   Transfer Distance  : 550m (50um), 300m (62.5um),                     
+   Diagnostic Support : None  
+   Serial Number      : PCB51AK         
+
+Transceiver in D21
+   Interface Index    : 117 
+   Type               : 1000SX          
+   Model              : J4858C  
+   Connector Type     : LC                              
+   Wavelength         : 850nm                           
+   Transfer Distance  : 550m (50um), 300m (62.5um),                     
+   Diagnostic Support : None  
+   Serial Number      : EBLB530         
+
+Transceiver in D22
+   Interface Index    : 118 
+   Type               : 1000SX          
+   Model              : J4858C  
+   Connector Type     : LC                              
+   Wavelength         : 850nm                           
+   Transfer Distance  : 550m (50um), 300m (62.5um),                     
+   Diagnostic Support : None  
+   Serial Number      : PCB51AK         
+
+Transceiver in D23
+   Interface Index    : 119 
+   Type               : 1000SX          
+   Model              : J4858B  
+   Connector Type     : LC                              
+   Wavelength         : 850nm                           
+   Transfer Distance  : 550m (50um), 300m (62.5um),                     
+   Diagnostic Support : DOM   
+   Serial Number      : PB53EYD         
+
+ Status
+   Temperature : 47.585C         
+   Voltage     : 3.3026V         
+   Tx Bias     : 6.004mA         
+   Tx Power    : 0.2845mW, -5.459dBm     
+   Rx Power    : 0.2355mW, -6.281dBm     
+
+  Time Stamp    : Mon Nov 23 15:17:24 2026        
+
+Transceiver in D24
+   Interface Index    : 120 
+   Type               : 1000SX          
+   Model              : J4858B  
+   Connector Type     : LC                              
+   Wavelength         : 850nm                           
+   Transfer Distance  : 550m (50um), 300m (62.5um),                     
+   Diagnostic Support : DOM   
+   Serial Number      : PBE2W55         
+
+ Status
+   Temperature : 46.757C         
+   Voltage     : 3.3194V         
+   Tx Bias     : 5.800mA         
+   Tx Power    : 0.2446mW, -6.115dBm     
+   Rx Power    : 0.0372mW, -14.294dBm    
+
+  Time Stamp    : Mon Nov 23 15:17:24 2026        

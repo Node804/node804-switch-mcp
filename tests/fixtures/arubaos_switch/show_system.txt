@@ -1,0 +1,23 @@
+ Status and Counters - General System Information
+
+  System Name        : LAF-5406Rzl2 Core-1                             
+  System Contact     : 
+  System Location    : 
+
+  Allow V2 Modules   : Yes
+
+  MAC Age Time (sec) : 300    
+
+  Time Zone          : -300 
+  Daylight Time Rule : Continental-US-and-Canada 
+
+  Software revision  : KB.16.01.0007        Base MAC Addr      : 941882-f78500
+  ROM Version        : KB.16.01.0006        Serial Number      : SGXXXXXXXX  
+
+  Up Time            : 384 days             Memory   - Total   : 709,283,840 
+  CPU Util (%)       : 12                              Free    : 523,872,432 
+
+  IP Mgmt  - Pkts Rx : 1,272,393...         Packet   - Total   : 6750        
+             Pkts Tx : 985,921,746          Buffers    Free    : 4830        
+                                                       Lowest  : 3644        
+                                                       Missed  : 0           

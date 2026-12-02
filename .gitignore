@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+*.log
+.coverage
+htmlcov/
+.env
+switches.json
+audit*.log
+
+# Local Claude Code settings (per-machine permissions, not shared)
+.claude/settings.local.json
+
+# Generated duplication/analysis reports (jscpd, etc.)
+report/
+
+# Per-machine trust stores (never commit)
+known_hosts
+tls_pins/
+*.jsonl

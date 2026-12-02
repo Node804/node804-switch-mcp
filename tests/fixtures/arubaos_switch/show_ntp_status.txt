@@ -1,0 +1,13 @@
+ NTP Status Information
+
+  NTP Status             : Enabled         NTP Mode        : Unicast         
+  Synchronization Status : Synchronized    Peer Dispersion : 0.00000 sec     
+  Stratum Number         : 4               Leap Direction  : 0               
+  Reference Assoc ID     : 0               Clock Offset    : -7.60910 sec    
+  Reference ID           : 172.31.20.12    Root Delay      : 0.05273 sec     
+  Precision              : 2**-18          Root Dispersion : 8.18881 sec     
+  NTP Up Time            : 12d 22h 27m     Time Resolution : 400 nsec        
+  Drift                  : 0.00000 sec/sec 
+
+  System Time            : Mon Nov 23 15:16:41 2026                
+  Reference Time         : Mon Nov 23 14:22:40 2026                

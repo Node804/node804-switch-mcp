@@ -1,0 +1,7 @@
+ Load Balancing Method:  L3-based (default)
+
+  Port   | Name                             Type       | Group  Type    
+  ------ + -------------------------------- ---------- + ------ --------
+  E1     | MLAG to LF-TR1-Rack2-SW1-Left    10GbE-T    | Trk1   LACP    
+  F1     | MLAG to LF-TR1-Rack2-SW1-Right   10GbE-T    | Trk1   LACP    
+ 

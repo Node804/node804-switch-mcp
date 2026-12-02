@@ -1,0 +1,38 @@
+{
+ "0.0.0.0/0": {
+  "0.0.0.0/0": {
+   "address_family": "ipv4",
+   "distance": 1,
+   "from": "static",
+   "metric": 0,
+   "prefix": "0.0.0.0/0"
+  }
+ },
+ "172.31.0.0/16": {
+  "172.31.0.0/16": {
+   "address_family": "ipv4",
+   "distance": 0,
+   "from": "connected",
+   "metric": 0,
+   "prefix": "172.31.0.0/16"
+  }
+ },
+ "172.31.2.31/32": {
+  "172.31.2.31/32": {
+   "address_family": "ipv4",
+   "distance": 0,
+   "from": "local",
+   "metric": 0,
+   "prefix": "172.31.2.31/32"
+  }
+ },
+ "fe80::/10": {
+  "fe80::/10": {
+   "address_family": "ipv6",
+   "distance": 0,
+   "from": "local",
+   "metric": null,
+   "prefix": "fe80::/10"
+  }
+ }
+}

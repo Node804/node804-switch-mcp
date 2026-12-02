@@ -1,0 +1,236 @@
+{
+ "172.31.1.1,vlan1": {
+  "172.31.1.1,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.1.1",
+   "last_updated": 0,
+   "mac": "00:00:5e:00:01:01",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.1.2,vlan1": {
+  "172.31.1.2,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.1.2",
+   "last_updated": 0,
+   "mac": "60:15:2b:a6:26:10",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.1.200,vlan1": {
+  "172.31.1.200,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.1.200",
+   "last_updated": 0,
+   "mac": "94:18:82:f7:85:00",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.1.44,vlan1": {
+  "172.31.1.44,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.1.44",
+   "last_updated": 0,
+   "mac": "64:9d:99:35:3d:76",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.20.10,vlan1": {
+  "172.31.20.10,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.20.10",
+   "last_updated": 0,
+   "mac": "00:50:56:b7:67:9e",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.20.12,vlan1": {
+  "172.31.20.12,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.20.12",
+   "last_updated": 0,
+   "mac": "00:50:56:b7:67:9e",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.20.156,vlan1": {
+  "172.31.20.156,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.20.156",
+   "last_updated": 0,
+   "mac": "00:50:56:b7:77:86",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.20.235,vlan1": {
+  "172.31.20.235,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.20.235",
+   "last_updated": 0,
+   "mac": "00:50:56:b7:87:e0",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.30.37,vlan1": {
+  "172.31.30.37,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.30.37",
+   "last_updated": 0,
+   "mac": "00:50:56:b7:10:39",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.30.51,vlan1": {
+  "172.31.30.51,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.30.51",
+   "last_updated": 0,
+   "mac": "64:9d:99:33:ee:20",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.30.56,vlan1": {
+  "172.31.30.56,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.30.56",
+   "last_updated": 0,
+   "mac": "00:50:56:b7:c5:db",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.30.95,vlan1": {
+  "172.31.30.95,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.30.95",
+   "last_updated": 0,
+   "mac": "64:9d:99:33:f5:d4",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ },
+ "172.31.31.75,vlan1": {
+  "172.31.31.75,vlan1": {
+   "address_family": "ipv4",
+   "from": "dynamic",
+   "in_use_by_routes": false,
+   "ip_address": "172.31.31.75",
+   "last_updated": 0,
+   "mac": "18:3d:2d:20:ea:fc",
+   "multicast_l3_neighbor_forwarding": null,
+   "phy_port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "port": {
+    "vlan1": "/rest/v10.08/system/interfaces/vlan1"
+   },
+   "state": "reachable"
+  }
+ }
+}

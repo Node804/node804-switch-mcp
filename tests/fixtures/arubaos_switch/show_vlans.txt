@@ -1,0 +1,26 @@
+ Status and Counters - VLAN Information
+
+  Maximum VLANs to support : 256                  
+  Primary VLAN : DEFAULT_VLAN  
+  Management VLAN :               
+
+  VLAN ID Name                             | Status     Voice Jumbo
+  ------- -------------------------------- + ---------- ----- -----
+  1       DEFAULT_VLAN                     | Port-based No    No   
+  2       SDWAN                            | Port-based No    No   
+  3       PA-WAN                           | Port-based No    No   
+  4       PINET                            | Port-based No    No   
+  5       FrontierFiber                    | Port-based No    No   
+  10      PDS                              | Port-based No    No   
+  12      Voice                            | Port-based Yes   No   
+  14      SAN                              | Port-based No    Yes  
+  15      HA                               | Port-based No    No   
+  20      dmz                              | Port-based No    No   
+  30      InternetEgress                   | Port-based No    No   
+  55      ISOLATION                        | Port-based No    No   
+  90      VLAN90                           | Port-based No    No   
+  96      OT Network                       | Port-based No    No   
+  99      ReaWiFi                          | Port-based No    No   
+  100     WiFiAPMGMT                       | Port-based No    No   
+  2999    Guest Network                    | Port-based No    No   
+ 

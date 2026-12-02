@@ -1,0 +1,19 @@
+ Status and Counters - Module Information
+
+  Chassis: 5406Rzl2 J9850A         Serial Number:   SGXXXXXXXX
+
+  Allow V2 Modules:   Yes
+
+                                                                       Core  Mod
+  Slot  Module Description                     Serial Number  Status   Dump  Ver
+  ----- -------------------------------------- -------------- -------- ----- ---
+  MM1   HP J9827A Management Module 5400Rzl2   SGXXXXXXXX     Failed   YES   1  
+  MM2   HP J9827A Management Module 5400Rzl2   SGXXXXXXXX     Active   YES   1  
+
+
+  A     HP J9990A 20p PoE+ / 4p SFP+ v3 zl2... SGXXXXXXXX     Up       YES   3  
+  B     HP J9986A 24p 10/100/1000BASE-T PoE... SGXXXXXXXX     Up       YES   3  
+  C     HP J9986A 24p 10/100/1000BASE-T PoE... SGXXXXXXXX     Up       YES   3  
+  D     HP J9990A 20p PoE+ / 4p SFP+ v3 zl2... SGXXXXXXXX     Up       YES   3  
+  E     HP J9995A 8p 1/2.5/5/XGT PoE+ v3 zl... SGXXXXXXXX     Up       YES   3  
+  F     HP J9995A 8p 1/2.5/5/XGT PoE+ v3 zl... SGXXXXXXXX     Up       YES   3  

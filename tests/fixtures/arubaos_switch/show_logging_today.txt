@@ -1,0 +1,61 @@
+ Keys:   W=Warning   I=Information
+         M=Major     D=Debug E=Error
+----  Reverse event Log listing: Events Since Boot  ----
+I 11/23/26 15:17:32 00179 mgr: AM2: SME SSH from 172.31.31.75 - MANAGER Mode
+I 11/23/26 15:17:31 03362 auth: AM2: User 'manager' logged in from 172.31.31.75
+            to SSH  session
+I 11/23/26 15:17:04 03363 auth: AM2: User 'manager' logged out of SSH  session
+            from  172.31.31.75
+I 11/23/26 15:16:52 00179 mgr: AM2: SME SSH from 172.31.31.75 - MANAGER Mode
+I 11/23/26 15:16:51 03362 auth: AM2: User 'manager' logged in from 172.31.31.75
+            to SSH  session
+I 11/23/26 15:16:12 03363 auth: AM2: User 'manager' logged out of SSH  session
+            from  172.31.31.75
+I 11/23/26 15:15:30 00179 mgr: AM2: SME SSH from 172.31.31.75 - MANAGER Mode
+I 11/23/26 15:15:29 03362 auth: AM2: User 'manager' logged in from 172.31.31.75
+            to SSH  session
+I 11/23/26 15:15:28 03363 auth: AM2: User 'manager' logged out of SSH  session
+            from  172.31.31.75
+I 11/23/26 15:15:27 00179 mgr: AM2: SME SSH from 172.31.31.75 - MANAGER Mode
+I 11/23/26 15:15:26 03362 auth: AM2: User 'manager' logged in from 172.31.31.75
+            to SSH  session
+I 11/23/26 15:15:06 03363 auth: AM2: User 'manager' logged out of SSH  session
+            from  172.31.31.75
+I 11/23/26 15:15:01 00179 mgr: AM2: SME SSH from 172.31.31.75 - MANAGER Mode
+I 11/23/26 15:14:59 03362 auth: AM2: User 'manager' logged in from 172.31.31.75
+            to SSH  session
+I 11/23/26 15:14:49 03363 auth: AM2: User 'manager' logged out of SSH  session
+            from  172.31.31.75
+I 11/23/26 15:14:20 00179 mgr: AM2: SME SSH from 172.31.31.75 - MANAGER Mode
+I 11/23/26 15:14:19 03362 auth: AM2: User 'manager' logged in from 172.31.31.75
+            to SSH  session
+I 11/23/26 15:09:47 03363 auth: AM2: User 'manager' logged out of SSH  session
+            from  172.31.20.156
+I 11/23/26 15:09:21 00179 mgr: AM2: SME SSH from 172.31.20.156 - MANAGER Mode
+I 11/23/26 15:09:19 03362 auth: AM2: User 'manager' logged in from 172.31.20.156
+            to SSH  session
+W 11/23/26 15:08:14 00419 auth: AM2: Invalid user name/password on SSH session
+            User 'AOS-Mgr' is trying to login from 172.31.31.75
+W 11/23/26 15:08:09 00419 auth: AM2: Invalid user name/password on SSH session
+            User 'AOS-Mgr' is trying to login from 172.31.31.75
+W 11/23/26 15:08:04 00419 auth: AM2: Invalid user name/password on SSH session
+            User 'AOS-Mgr' is trying to login from 172.31.31.75
+W 11/23/26 15:07:34 00776 vrrp: AM2: No VR with IPv4 vrid 22 found on vid
+            2(30655301)
+I 11/23/26 15:06:01 02421 igmp: AM2: Received packet with a checksum error from
+            172.31.155.2
+I 11/23/26 15:05:54 02421 igmp: AM2: Received packet with a checksum error from
+            172.31.158.1
+W 11/23/26 14:57:25 00776 vrrp: AM2: No VR with IPv4 vrid 22 found on vid
+            2(30654692)
+I 11/23/26 14:53:27 02421 igmp: AM2: Received packet with a checksum error from
+            172.31.155.2
+I 11/23/26 14:47:17 02421 igmp: AM2: Received packet with a checksum error from
+            172.31.158.1
+W 11/23/26 14:47:15 00776 vrrp: AM2: No VR with IPv4 vrid 22 found on vid
+            2(30654082)
+I 11/23/26 14:40:52 02421 igmp: AM2: Received packet with a checksum error from
+            172.31.155.2
+W 11/23/26 14:37:04 00776 vrrp: AM2: No VR with IPv4 vrid 22 found on vid
+            2(30653472)
+----  Top of Log : Events Listed = 280  ----

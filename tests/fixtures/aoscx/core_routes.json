@@ -1,0 +1,68 @@
+{
+ "default": {
+  "0.0.0.0/0": {
+   "address_family": "ipv4",
+   "distance": 1,
+   "from": "static",
+   "metric": 0,
+   "nexthops": "/rest/v10.08/system/vrfs/default/routes/0.0.0.0%2F0/nexthops",
+   "prefix": "0.0.0.0/0",
+   "protocol_private": null,
+   "route_age": 1742319755,
+   "selected": true,
+   "source_vrfs": {},
+   "sub_address_family": null,
+   "sub_protocol_type": "",
+   "tag": 0,
+   "type": "forward"
+  },
+  "172.31.0.0/16": {
+   "address_family": "ipv4",
+   "distance": 0,
+   "from": "connected",
+   "metric": 0,
+   "nexthops": "/rest/v10.08/system/vrfs/default/routes/172.31.0.0%2F16/nexthops",
+   "prefix": "172.31.0.0/16",
+   "protocol_private": null,
+   "route_age": 1742319791,
+   "selected": true,
+   "source_vrfs": {},
+   "sub_address_family": null,
+   "sub_protocol_type": "",
+   "tag": 0,
+   "type": "forward"
+  },
+  "172.31.1.100/32": {
+   "address_family": "ipv4",
+   "distance": 0,
+   "from": "local",
+   "metric": 0,
+   "nexthops": "/rest/v10.08/system/vrfs/default/routes/172.31.1.100%2F32/nexthops",
+   "prefix": "172.31.1.100/32",
+   "protocol_private": null,
+   "route_age": 1742319791,
+   "selected": true,
+   "source_vrfs": {},
+   "sub_address_family": null,
+   "sub_protocol_type": "",
+   "tag": 0,
+   "type": "local"
+  },
+  "fe80::/10": {
+   "address_family": "ipv6",
+   "distance": 0,
+   "from": "local",
+   "metric": null,
+   "nexthops": "/rest/v10.08/system/vrfs/default/routes/fe80%3A%3A%2F10/nexthops",
+   "prefix": "fe80::/10",
+   "protocol_private": null,
+   "route_age": null,
+   "selected": true,
+   "source_vrfs": {},
+   "sub_address_family": null,
+   "sub_protocol_type": null,
+   "tag": null,
+   "type": "blackhole"
+  }
+ }
+}

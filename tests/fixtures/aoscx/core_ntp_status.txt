@@ -1,0 +1,11 @@
+NTP Status Information
+
+NTP                        : Enabled
+NTP DHCP                   : Enabled
+NTP Authentication         : Disabled
+NTP Server Connections     : Using the default VRF
+
+System time                : Tue Nov 24 09:19:39 EST 2026
+NTP uptime                 : 615 days, 18 hours, 25 minutes, 8 seconds
+
+Not synchronized with an NTP server.

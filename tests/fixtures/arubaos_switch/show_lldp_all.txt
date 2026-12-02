@@ -1,0 +1,306 @@
+ LLDP Remote Device Information Detail
+
+  Local Port   : A19
+  ChassisType  : mac-address         
+  ChassisId    : 4c d5 87 d8 70 c0        
+  PortType     : interface-name                                            
+  PortId       : 1/1/1                                                     
+  SysName      : LF-TR1-SVRRACK1-SW1             
+  System Descr : Aruba JL724B  ML.10.13.1080                                 
+  PortDescr    : Uplink to LAF-5406Rzl2 Core-1                               
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.3.11
+
+------------------------------------------------------------------------------
+  Local Port   : A21
+  ChassisType  : mac-address         
+  ChassisId    : e4 de 40 2d d1 80        
+  PortType     : interface-name                                            
+  PortId       : 1/1/51                                                    
+  SysName      : LF-TR5-DIESHOP-SW1              
+  System Descr : HPE ANW R8N85A  PL.10.15.0005                               
+  PortDescr    : Uplink to LAF-5406Rzl2 Core-1                               
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.2.51
+
+------------------------------------------------------------------------------
+  Local Port   : A22
+  ChassisType  : mac-address         
+  ChassisId    : ec 67 94 19 5a c0        
+  PortType     : interface-name                                            
+  PortId       : 1/1/49                                                    
+  SysName      : LF-TR3-FRTOFC-SW1               
+  System Descr : Aruba R8N85A  PL.10.08.1010                                 
+  PortDescr    : Uplink to LAF-5406Rzl2 Core-1                               
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.2.31
+
+------------------------------------------------------------------------------
+  Local Port   : A23
+  ChassisType  : mac-address         
+  ChassisId    : 08 f1 ea 2b 09 40        
+  PortType     : local                                                     
+  PortId       : 49                                                        
+  SysName      : LF-TR9-ITLAB-SW1                
+  System Descr : HP J9772A 2530-48G-PoEP Switch, revision YA.16.06.0006, R...
+  PortDescr    : 49                                                          
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge
+  System Capabilities Enabled    : bridge
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.1.209
+
+  Poe Plus Information Detail 
+
+    Poe Device Type         : Type2 PSE
+    Power Source            : Unknown
+    Power Priority          : Unknown
+    Requested Power Value   : 0 Watts
+    Actual Power Value      : 0 Watts
+
+------------------------------------------------------------------------------
+  Local Port   : A24
+  ChassisType  : mac-address         
+  ChassisId    : ec 67 94 19 0c 80        
+  PortType     : interface-name                                            
+  PortId       : 1/1/49                                                    
+  SysName      : LF-TR2-VertRm-SW1               
+  System Descr : Aruba R8N85A  PL.10.08.1010                                 
+  PortDescr    : Uplink to LAF-5406Rzl2 Core-1                               
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.2.21
+
+------------------------------------------------------------------------------
+  Local Port   : B7
+  ChassisType  : mac-address         
+  ChassisId    : 4c d5 87 d8 03 00        
+  PortType     : interface-name                                            
+  PortId       : 1/1/27                                                    
+  SysName      : LF-TR1-SVRRACK2-SW1             
+  System Descr : Aruba JL724B  ML.10.13.0001                                 
+  PortDescr    : UPLINK to CORE                                              
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.3.12
+
+------------------------------------------------------------------------------
+  Local Port   : B23
+  ChassisType  : mac-address         
+  ChassisId    : ec 67 94 19 cc c0        
+  PortType     : interface-name                                            
+  PortId       : 1/1/1                                                     
+  SysName      : LF-SVRRM-RK1a                   
+  System Descr : Aruba R8N85A  PL.10.08.1010                                 
+  PortDescr    : To Core 1                                                   
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.2.11
+
+  Poe Plus Information Detail 
+
+    Poe Device Type         : Type2 PSE
+    Power Source            : Unknown
+    Power Priority          : Unknown
+    Requested Power Value   : 0 Watts
+    Actual Power Value      : 0 Watts
+
+------------------------------------------------------------------------------
+  Local Port   : D21
+  ChassisType  : mac-address         
+  ChassisId    : e4 de 40 2c 4c c0        
+  PortType     : interface-name                                            
+  PortId       : 1/1/49                                                    
+  SysName      : LF-TR8-RECV-SW1                 
+  System Descr : HPE ANW R8N85A  PL.10.15.0005                               
+  PortDescr    : Uplink to LAF-5406Rzl2 Core-1                               
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.2.81
+
+------------------------------------------------------------------------------
+  Local Port   : D22
+  ChassisType  : mac-address         
+  ChassisId    : 30 f6 5d c7 9b c0        
+  PortType     : interface-name                                            
+  PortId       : 1/1/49                                                    
+  SysName      : LF-TR4-ShipOfc-SW1              
+  System Descr : HPE ANW R8N85B  PL.10.16.1051                               
+  PortDescr    : Uplink to LAF-5406Rzl2 Core-1                               
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.2.41
+
+------------------------------------------------------------------------------
+  Local Port   : D23
+  ChassisType  : mac-address         
+  ChassisId    : 94 60 d5 63 ec 40        
+  PortType     : interface-name                                            
+  PortId       : 1/1/49                                                    
+  SysName      : LF-TR7-MagneFlex-SW1            
+  System Descr : HPE ANW R8N85A  PL.10.15.0005                               
+  PortDescr    : Uplink to LAF-5406Rzl2 Core-1                               
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.2.71
+
+------------------------------------------------------------------------------
+  Local Port   : D24
+  ChassisType  : mac-address         
+  ChassisId    : a8 52 d4 c2 e2 80        
+  PortType     : interface-name                                            
+  PortId       : 1/1/27                                                    
+  SysName      : LF-TR1-CORE                     
+  System Descr : Aruba JL724A  ML.10.13.1080                                 
+  PortDescr    : 1/1/27                                                      
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.1.100
+
+------------------------------------------------------------------------------
+  Local Port   : E1
+  ChassisType  : mac-address         
+  ChassisId    : 64 9d 99 33 f5 d4        
+  PortType     : interface-name                                            
+  PortId       : eth-0-24                                                  
+  SysName      : LF-TR1-Rack2-SW1-Left           
+  System Descr : Fiberstore software, S5850C, Version 3.0.17                 
+  PortDescr    : Uplink to LAF-5406Rzl2 Core-1                               
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.1.42
+
+  MED Information Detail 
+    EndpointClass          :NetworkConnectivity
+    Media Policy Vlan id   :0
+    Media Policy Priority  :0
+    Media Policy Dscp      :0
+    Media Policy Tagged    :False
+
+  Poe Plus Information Detail 
+
+    Poe Device Type         : Type2 PSE
+    Power Source            : Unknown
+    Power Priority          : Unknown
+    Requested Power Value   : 0 Watts
+    Actual Power Value      : 0 Watts
+
+------------------------------------------------------------------------------
+  Local Port   : F1
+  ChassisType  : mac-address         
+  ChassisId    : 64 9d 99 33 ee 20        
+  PortType     : interface-name                                            
+  PortId       : eth-0-24                                                  
+  SysName      : LF-TR1-Rack2-SW1-Right          
+  System Descr : Fiberstore software, S5850C, Version 3.0.17                 
+  PortDescr    : Uplink to LAF-5406Rzl2 Core-1                               
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.1.41
+
+  MED Information Detail 
+    EndpointClass          :NetworkConnectivity
+    Media Policy Vlan id   :0
+    Media Policy Priority  :0
+    Media Policy Dscp      :0
+    Media Policy Tagged    :False
+
+  Poe Plus Information Detail 
+
+    Poe Device Type         : Type2 PSE
+    Power Source            : Unknown
+    Power Priority          : Unknown
+    Requested Power Value   : 0 Watts
+    Actual Power Value      : 0 Watts
+
+------------------------------------------------------------------------------
+  Local Port   : F8
+  ChassisType  : mac-address         
+  ChassisId    : 1c 98 ec fd a5 00        
+  PortType     : local                                                     
+  PortId       : 168                                                       
+  SysName      : LAF-5406Rzl2 Core-2             
+  System Descr : HP J9850A Switch 5406Rzl2, revision KB.16.01.0007, ROM KB...
+  PortDescr    : F8                                                          
+  Pvid         : 1                        
+
+  System Capabilities Supported  : bridge, router
+  System Capabilities Enabled    : bridge, router
+
+  Remote Management Address
+     Type    : ipv4
+     Address : 172.31.1.201
+
+  Poe Plus Information Detail 
+
+    Poe Device Type         : Type2 PSE
+    Power Source            : Unknown
+    Power Priority          : Unknown
+    Requested Power Value   : 0 Watts
+    Actual Power Value      : 0 Watts

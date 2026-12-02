@@ -1,0 +1,9 @@
+Power Supply Status: 
+
+ PS#    Model      Serial          State         AC/DC  + V    Wattage
+ ---- --------- ------------ ----------------- -------------- ---------
+   1   J9829A    INXXXXXXXX   Powered           AC 120V/240V     1100
+   2   J9829A    INXXXXXXXX   Powered           AC 120V/240V     1100 
+
+   2 /  2 supply bays delivering power.
+   Total power: 2200 W

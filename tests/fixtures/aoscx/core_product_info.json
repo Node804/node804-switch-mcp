@@ -1,0 +1,496 @@
+{
+ "chassis,1": {
+  "product_info": {
+   "base_mac_address": "a8:52:d4:c2:e2:80",
+   "device_version": "2",
+   "instance": "1",
+   "number_of_macs": "64",
+   "part_number": "JL724A",
+   "product_description": "6200F 24G 4SFP+ Switch",
+   "product_name": "6200F 24G 4SFP+ Swch",
+   "serial_number": "XXXXXXXXXX",
+   "vendor": "Aruba"
+  }
+ },
+ "chassis,2": {
+  "product_info": {
+   "base_mac_address": "a8:52:d4:c1:7f:80",
+   "device_version": "2",
+   "instance": "1",
+   "number_of_macs": "64",
+   "part_number": "JL724A",
+   "product_description": "6200F 24G 4SFP+ Switch",
+   "product_name": "6200F 24G 4SFP+ Swch",
+   "serial_number": "XXXXXXXXXX",
+   "vendor": "Aruba"
+  }
+ },
+ "chassis,3": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "3",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "chassis,4": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "4",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "chassis,5": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "5",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "chassis,6": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "6",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "chassis,7": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "7",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "chassis,8": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "8",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,1/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "device_version": "",
+   "instance": "1",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,1/2": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "device_version": "",
+   "instance": "2",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,2/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "device_version": "",
+   "instance": "3",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,2/2": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "device_version": "",
+   "instance": "4",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,3/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "5",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,3/2": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "6",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,4/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "7",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,4/2": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "8",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,5/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "9",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,5/2": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "10",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,6/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "11",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,6/2": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "12",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,7/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "13",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,7/2": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "14",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,8/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "15",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "fan_tray,8/2": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "16",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "line_card,1/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "device_version": "2",
+   "instance": "1",
+   "interface_count": "28",
+   "max_transmission_unit": "9198",
+   "number_of_macs": "0",
+   "part_number": "JL724A",
+   "product_description": "6200F 24G 4SFP+ Switch",
+   "product_name": "6200F 24G 4SFP+ Swch",
+   "serial_number": "XXXXXXXXXX",
+   "vendor": "Aruba"
+  }
+ },
+ "line_card,2/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "device_version": "2",
+   "instance": "2",
+   "interface_count": "28",
+   "max_transmission_unit": "9198",
+   "number_of_macs": "0",
+   "part_number": "JL724A",
+   "product_description": "6200F 24G 4SFP+ Switch",
+   "product_name": "6200F 24G 4SFP+ Swch",
+   "serial_number": "XXXXXXXXXX",
+   "vendor": "Aruba"
+  }
+ },
+ "line_card,3/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "3",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "line_card,4/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "4",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "line_card,5/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "5",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "line_card,6/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "6",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "line_card,7/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "7",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "line_card,8/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "8",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "management_module,1/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "device_version": "2",
+   "instance": "1",
+   "number_of_macs": "0",
+   "part_number": "JL724A",
+   "product_description": "6200F 24G 4SFP+ Switch",
+   "product_name": "6200F 24G 4SFP+ Swch",
+   "serial_number": "XXXXXXXXXX",
+   "vendor": "Aruba"
+  }
+ },
+ "management_module,2/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "device_version": "2",
+   "instance": "2",
+   "number_of_macs": "0",
+   "part_number": "JL724A",
+   "product_description": "6200F 24G 4SFP+ Switch",
+   "product_name": "6200F 24G 4SFP+ Swch",
+   "serial_number": "XXXXXXXXXX",
+   "vendor": "Aruba"
+  }
+ },
+ "management_module,3/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "3",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "management_module,4/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "4",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "management_module,5/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "5",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "management_module,6/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "6",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "management_module,7/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "7",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ },
+ "management_module,8/1": {
+  "product_info": {
+   "base_mac_address": "00:00:00:00:00:00",
+   "instance": "8",
+   "number_of_macs": "0",
+   "part_number": "",
+   "product_description": "",
+   "product_name": "",
+   "serial_number": "",
+   "vendor": ""
+  }
+ }
+}

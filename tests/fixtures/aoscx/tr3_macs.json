@@ -1,0 +1,418 @@
+{
+ "1": {
+  "dynamic,00:00:5e:00:01:01": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:00:5e:00:01:01",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:07:4d:3f:48:86": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:07:4d:3f:48:86",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:07:4d:3f:65:93": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:07:4d:3f:65:93",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:07:4d:8b:63:0b": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:07:4d:8b:63:0b",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:07:4d:97:4b:fb": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:07:4d:97:4b:fb",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:07:4d:b6:1f:bf": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:07:4d:b6:1f:bf",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  }
+ },
+ "10": {
+  "dynamic,00:50:56:b7:1f:9e": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:50:56:b7:1f:9e",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:50:56:b7:32:47": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:50:56:b7:32:47",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:50:56:b7:41:6b": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:50:56:b7:41:6b",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:50:56:b7:a8:8c": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:50:56:b7:a8:8c",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:50:56:b7:b5:11": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:50:56:b7:b5:11",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:50:56:b7:b5:dd": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:50:56:b7:b5:dd",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  }
+ },
+ "2999": {
+  "dynamic,00:25:4b:24:27:5f": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:25:4b:24:27:5f",
+   "never_ageout": false,
+   "port": {
+    "1/1/44": "/rest/v10.08/system/interfaces/1%2F1%2F44"
+   },
+   "selected": true
+  },
+  "dynamic,00:9d:6b:d6:51:0c": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:9d:6b:d6:51:0c",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,02:3a:57:46:b0:c8": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "02:3a:57:46:b0:c8",
+   "never_ageout": false,
+   "port": {
+    "1/1/44": "/rest/v10.08/system/interfaces/1%2F1%2F44"
+   },
+   "selected": true
+  },
+  "dynamic,06:8e:05:79:a6:d8": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "06:8e:05:79:a6:d8",
+   "never_ageout": false,
+   "port": {
+    "1/1/44": "/rest/v10.08/system/interfaces/1%2F1%2F44"
+   },
+   "selected": true
+  },
+  "dynamic,0a:17:bc:b6:e1:3d": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "0a:17:bc:b6:e1:3d",
+   "never_ageout": false,
+   "port": {
+    "1/1/42": "/rest/v10.08/system/interfaces/1%2F1%2F42"
+   },
+   "selected": true
+  },
+  "dynamic,0c:91:60:b6:b8:ae": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "0c:91:60:b6:b8:ae",
+   "never_ageout": false,
+   "port": {
+    "1/1/44": "/rest/v10.08/system/interfaces/1%2F1%2F44"
+   },
+   "selected": true
+  }
+ },
+ "96": {
+  "dynamic,00:00:bc:67:82:15": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:00:bc:67:82:15",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:00:e1:e4:79:d3": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:00:e1:e4:79:d3",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:00:e1:e4:79:db": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:00:e1:e4:79:db",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:01:05:77:ca:3e": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:01:05:77:ca:3e",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:01:05:7a:2a:19": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:01:05:7a:2a:19",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  },
+  "dynamic,00:01:05:84:8e:07": {
+   "aged_on_subsystems": {},
+   "attributes": {
+    "local_move_disable": false
+   },
+   "denied": false,
+   "derived_entry_src": "none",
+   "desired_port": null,
+   "from": "dynamic",
+   "inactivity_timeout": 300,
+   "mac_addr": "00:01:05:84:8e:07",
+   "never_ageout": false,
+   "port": {
+    "1/1/49": "/rest/v10.08/system/interfaces/1%2F1%2F49"
+   },
+   "selected": true
+  }
+ }
+}

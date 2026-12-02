@@ -1,0 +1,6 @@
+ System Air Temperature
+  Temp    Current  Max   Min                       
+  Sensor  Temp     Temp  Temp  Threshold  OverTemp 
+  ------- -------- ----- ----- ---------- ---------
+  Chassis 0C       0C    0C    0C         NO       
+ 

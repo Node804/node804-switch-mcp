@@ -1,0 +1,31 @@
+ Internet (IP) Service
+
+  IP Routing : Enabled 
+
+
+  Default TTL     : 64   
+  Arp Age         : 20  
+  Domain Suffix   :                               
+  DNS server      :                                         
+
+                       |                                            Proxy ARP 
+  VLAN                 | IP Config  IP Address      Subnet Mask     Std  Local
+  -------------------- + ---------- --------------- --------------- ----------
+  DEFAULT_VLAN         | Manual     172.31.1.200    255.255.0.0      No    No
+  SDWAN                | Manual     10.31.2.200     255.255.255.0    No    No
+  PA-WAN               | Manual     10.31.3.200     255.255.255.0    No    No
+  PINET                | Disabled 
+  FrontierFiber        | Disabled 
+  PDS                  | Disabled 
+  Voice                | Manual     192.168.88.200  255.255.255.0    No    No
+  SAN                  | Disabled 
+  HA                   | Disabled 
+  dmz                  | Disabled 
+  InternetEgress       | Manual     10.31.30.200    255.255.255.0    No    No
+  ISOLATION            | Disabled 
+  VLAN90               | Disabled 
+  OT Network           | Disabled 
+  ReaWiFi              | Disabled 
+  WiFiAPMGMT           | Disabled 
+  Guest Network        | Disabled 
+ 
