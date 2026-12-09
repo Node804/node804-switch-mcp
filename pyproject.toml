@@ -1,19 +1,22 @@
 [project]
 name = "node804-switch"
 dynamic = ["version"]
-description = "Token-efficient, read-only MCP server for network switches, with pluggable per-OS drivers (FS.com FSOS, HPE ArubaOS-Switch)"
+description = "Token-efficient, read-only MCP server for network switches: per-OS drivers for FS.com FSOS, HPE ArubaOS-Switch and Aruba AOS-CX, with a Netmiko fallback for 175+ other device types"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
 keywords = [
     "mcp",
     "model-context-protocol",
-    "fs.com",
-    "fiberstore",
-    "switch",
-    "fsos",
     "network",
-    "s5850",
+    "switch",
+    "fs.com",
+    "fsos",
+    "aruba",
+    "arubaos-switch",
+    "aos-cx",
+    "procurve",
+    "netmiko",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -50,9 +53,9 @@ name = "Michael Pope"
 email = "me@michaelpope.cv"
 
 [project.urls]
-Homepage = "https://github.com/Node804/node804-switch"
-Repository = "https://github.com/Node804/node804-switch"
-Issues = "https://github.com/Node804/node804-switch/issues"
+Homepage = "https://github.com/Node804/node804-switch-mcp"
+Repository = "https://github.com/Node804/node804-switch-mcp"
+Issues = "https://github.com/Node804/node804-switch-mcp/issues"
 
 [project.scripts]
 node804-switch = "switch_mcp.server:main"

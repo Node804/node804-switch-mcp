@@ -1,5 +1,10 @@
 # node804-switch-mcp
 
+[![CI](https://github.com/Node804/node804-switch-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Node804/node804-switch-mcp/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/node804-switch)](https://pypi.org/project/node804-switch/)
+[![Python](https://img.shields.io/pypi/pyversions/node804-switch)](https://pypi.org/project/node804-switch/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Node804/node804-switch-mcp/blob/main/LICENSE)
+
 A token-efficient, **read-only** [Model Context Protocol](https://modelcontextprotocol.io)
 server for **network switches**. Vendors (and product lines within a vendor)
 run different operating systems, so the server is built around **pluggable
@@ -164,9 +169,45 @@ SSH works as-is, provided the account can reach privileged EXEC (`#`).
 
 ## Installation
 
+Requires Python ≥ 3.13. The package is published on PyPI as
+[`node804-switch`](https://pypi.org/project/node804-switch/).
+
+**Option A — uv (recommended).** No install step: `uvx` fetches the package from
+PyPI on first run and caches it. Pin the version so upgrades are deliberate:
+
 ```bash
-uv sync            # or: pip install -e ".[dev]"
+uvx --from node804-switch==0.2.0 node804-switch
 ```
+
+**Option B — pip:**
+
+```bash
+pip install node804-switch
+```
+
+**Option C — from source (development):**
+
+```bash
+git clone https://github.com/Node804/node804-switch-mcp.git
+cd node804-switch-mcp
+uv sync          # or: pip install -e ".[dev]"
+```
+
+Each option provides the `node804-switch` command (the MCP server) and the
+`node804-switch-setup` CLI, plus the `switch_mcp` Python module (runnable as
+`python -m switch_mcp`). Dependencies, including
+[`node804-mcp-toolkit`](https://pypi.org/project/node804-mcp-toolkit/) (shared
+RBAC, audit logging, TLS and lean-response utilities) and Netmiko, are pulled in
+automatically.
+
+On Windows, a pip/venv install puts the console scripts at
+`.venv\Scripts\node804-switch.exe` (and `node804-switch-setup.exe`); on
+Linux/macOS at `.venv/bin/node804-switch`. When configuring an MCP host, use the
+command's absolute path or run it via `uvx` (see
+[Claude Desktop / Claude Code](#claude-desktop--claude-code)).
+
+If `node804-switch-setup` isn't found (the scripts folder isn't on your `PATH`),
+the module form works for every subcommand: `python -m switch_mcp.setup`.
 
 ## Configuration
 
@@ -216,16 +257,35 @@ optionally `SWITCH_PLATFORM` and `SWITCH_TRANSPORT`.
 
 ### Claude Desktop / Claude Code
 
+Run it straight from PyPI with `uvx` (pinned):
+
 ```json
 {
   "mcpServers": {
     "switch": {
-      "command": "C:\\path\\to\\switch-mcp\\.venv\\Scripts\\node804-switch.exe",
-      "env": { "SWITCH_AUDIT_LOG": "C:\\logs\\switch-audit.jsonl" }
+      "command": "uvx",
+      "args": ["--from", "node804-switch==0.2.0", "node804-switch"],
+      "env": { "SWITCH_MODE": "read", "SWITCH_AUDIT_LOG": "C:\\logs\\switch-audit.jsonl" }
     }
   }
 }
 ```
+
+Or point at a pip / venv install:
+
+```json
+{
+  "mcpServers": {
+    "switch": {
+      "command": "C:\\path\\to\\.venv\\Scripts\\node804-switch.exe",
+      "env": { "SWITCH_MODE": "read", "SWITCH_AUDIT_LOG": "C:\\logs\\switch-audit.jsonl" }
+    }
+  }
+}
+```
+
+Configure switches with `node804-switch-setup` before starting the host; it
+reads the same `~/.config/switch-mcp/switches.json` whichever way it is run.
 
 ## Tools
 
@@ -320,7 +380,7 @@ variables still work, and the first run copies `~/.config/fs-switch-mcp` and
 the `fs-switch-mcp` keychain entries to the new names.
 
 Part of the Node804 MCP suite; shares
-[`node804-mcp-toolkit`](../mcp-toolkit-py) for RBAC, TLS, audit, and response
+[`node804-mcp-toolkit`](https://pypi.org/project/node804-mcp-toolkit/) for RBAC, TLS, audit, and response
 shaping, and mirrors the conventions of `node804-hpe-msa` and `node804-panos-mcp`.
 
 
