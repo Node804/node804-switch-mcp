@@ -1,7 +1,7 @@
 name: Publish to PyPI
 
 # Tag a release to publish, e.g.:
-#   git tag v0.2.0 && git push origin v0.2.0
+#   git tag v1.0.0 && git push origin v1.0.0
 # The tag version must match __version__ in src/switch_mcp/__init__.py.
 #
 # Uses PyPI Trusted Publishing (OIDC) — no API token stored in the repo. Configure
