@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Workflow actions are pinned to commit SHAs (the publish job holds the PyPI
+  # OIDC token); Dependabot proposes the new SHA + version comment as a PR.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
