@@ -114,7 +114,9 @@ def test_read_command_validation(cmd: str, ok: bool) -> None:
 def test_driver_aliases() -> None:
     d = get_driver("S5850C-12XMS2C")
     assert d is not None and d.platform == "fsos"
-    assert get_driver(None) is d
+    # No platform means 'auto' (detected over SSH), never a silent FSOS default.
+    assert get_driver(None) is None
+    assert get_driver("auto") is None
     assert get_driver("nonexistent-os") is None
 
 

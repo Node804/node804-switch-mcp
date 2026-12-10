@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import os
 
-__version__ = "1.0.0"
+__version__ = "1.5.0"
 
 # Renamed from fs-switch-mcp: honour the old FS_* variables when the matching
 # SWITCH_* one is not set, so existing client configs keep working.

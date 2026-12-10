@@ -6,7 +6,7 @@ Sources, in priority order:
    ``~/.config/switch-mcp/switches.json``)::
 
        {
-         "defaults": {"username": "mcp", "platform": "fsos", "transport": "auto"},
+         "defaults": {"username": "mcp", "transport": "auto"},
          "switches": [
            {"name": "core-a", "host": "10.0.0.10", "platform": "s5850c-12xms2c"},
            {"name": "idf-2",  "host": "10.0.0.22", "transport": "ssh", "ssh_port": 22}
@@ -19,7 +19,8 @@ Sources, in priority order:
 2. ``SWITCH_HOST`` / ``SWITCH_USERNAME`` / ``SWITCH_PASSWORD`` (+ optional ``SWITCH_PLATFORM``,
    ``SWITCH_TRANSPORT``) — single-switch fallback when no file exists.
 
-Per-entry fields: ``platform`` (driver name or alias), ``transport``
+Per-entry fields: ``platform`` (driver name or alias, ``netmiko:<type>``, or
+``auto`` = detect over SSH on first use; the default), ``transport``
 (``auto`` | ``rpc`` | ``ssh`` | ``rest``), ``rpc_port``, ``rpc_scheme`` (``http`` |
 ``https``), ``ssh_port``. Anything omitted inherits ``defaults`` then built-ins.
 """
@@ -57,7 +58,8 @@ class SwitchEntry(BaseModel):
     host: str = Field(min_length=1)
     username: str = Field(min_length=1)
     password: str | None = Field(default=None, repr=False)
-    platform: str = "fsos"
+    platform: str = "auto"
+    """A driver name/alias, ``netmiko:<type>``, or ``auto`` (detected on first use)."""
     transport: str = "auto"
     rpc_port: int | None = None
     rpc_scheme: str = "http"
@@ -159,7 +161,7 @@ def _canonical(platform: str | None) -> str:
         canonical_platform,  # local: config must not need drivers at import
     )
 
-    raw = (platform or "fsos").strip().lower()
+    raw = (platform or "auto").strip().lower()
     return canonical_platform(raw) or raw
 
 
@@ -225,7 +227,7 @@ def load_switch_config() -> None:
                     host=fe.host,
                     username=username,
                     password=password,
-                    platform=fe.platform or parsed.defaults.platform or "fsos",
+                    platform=fe.platform or parsed.defaults.platform or "auto",
                     transport=fe.transport or parsed.defaults.transport or "auto",
                     rpc_port=fe.rpc_port or parsed.defaults.rpc_port,
                     rpc_scheme=fe.rpc_scheme or parsed.defaults.rpc_scheme or "http",
@@ -262,7 +264,7 @@ def resolve_switch(name: str | None = None) -> SwitchEntry | None:
             host=host,
             username=user,
             password=pw,
-            platform=os.environ.get("SWITCH_PLATFORM", "fsos") or "fsos",
+            platform=os.environ.get("SWITCH_PLATFORM", "auto") or "auto",
             transport=os.environ.get("SWITCH_TRANSPORT", "auto") or "auto",
             rpc_port=int(os.environ["SWITCH_RPC_PORT"])
             if os.environ.get("SWITCH_RPC_PORT")

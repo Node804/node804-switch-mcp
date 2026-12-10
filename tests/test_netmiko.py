@@ -237,7 +237,7 @@ def test_missed_echo_is_retried_without_verification(tmp_path: Path) -> None:
     ],
 )
 def test_our_detection_signatures(banner: str, expected: str | None) -> None:
-    from switch_mcp.setup import _our_signature
+    from switch_mcp.detect import our_signature as _our_signature
 
     class Guesser:
         def _send_command_wrapper(self, _cmd: str) -> str:

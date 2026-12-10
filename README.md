@@ -176,7 +176,7 @@ Requires Python ≥ 3.13. The package is published on PyPI as
 PyPI on first run and caches it. Pin the version so upgrades are deliberate:
 
 ```bash
-uvx --from node804-switch==1.0.0 node804-switch
+uvx --from node804-switch==1.5.0 node804-switch
 ```
 
 **Option B — pip:**
@@ -264,7 +264,7 @@ Run it straight from PyPI with `uvx` (pinned):
   "mcpServers": {
     "switch": {
       "command": "uvx",
-      "args": ["--from", "node804-switch==1.0.0", "node804-switch"],
+      "args": ["--from", "node804-switch==1.5.0", "node804-switch"],
       "env": { "SWITCH_MODE": "read", "SWITCH_AUDIT_LOG": "C:\\logs\\switch-audit.jsonl" }
     }
   }
