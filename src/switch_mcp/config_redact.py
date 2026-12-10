@@ -111,10 +111,20 @@ def _mask_key(m: re.Match[str]) -> str:
     return f"{m.group(1)}{MASK}"
 
 
+# PEM private keys (FortiOS 'set private-key', RouterOS exports, ...). Multi-line, so
+# no line rule holds them: the whole block goes, or everything after an unterminated
+# BEGIN when the output was cut off.
+_PEM_KEY_RE: Final = re.compile(
+    r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----.*?(?:-----END [A-Z0-9 ]*PRIVATE KEY-----|\Z)",
+    re.DOTALL,
+)
+
+
 def redact_config(text: str) -> str:
     """Mask secret values in configuration / CLI text. Idempotent."""
     if not text:
         return text
+    text = _PEM_KEY_RE.sub(MASK, text)
     # A value already starting with MASK ("<redacted>;" in Junos) stays as it is.
     for rule in _RULES:
         text = rule.sub(

@@ -28,11 +28,27 @@ _VERSION_CMD: Final = {
     "paloalto_panos": "show system info",
 }
 # Read commands refused per platform, on top of ALWAYS_BLOCKED_READS. PAN-OS
-# config is XML with password hashes and encrypted keys; FortiOS 'get' variants
-# that print certificates / admin entries are covered by redaction.
+# config is XML with password hashes and encrypted keys.
 _BLOCKED: Final = {
     "paloalto_panos": ("show config",),
 }
+# FortiOS 'get <path>' prints the configuration under that path (admins, users,
+# VPN PSKs, certificates with private keys), so only these operational subtrees
+# may be read; everything else is refused.
+_FORTINET_GETS: Final = (
+    "get system status",
+    "get system interface",
+    "get system arp",
+    "get system performance status",
+    "get system ha status",
+    "get system session-info",
+    "get system fortiguard-service status",
+    "get router info",
+    "get router info6",
+    "get hardware status",
+    "get hardware nic",
+    "get vpn ipsec tunnel summary",
+)
 
 
 def netmiko_device_types() -> frozenset[str]:
@@ -109,7 +125,15 @@ class NetmikoGenericDriver(SwitchDriver):
     def validate_read_command(self, command: str) -> tuple[str | None, str | None]:
         if self.ntc == "mikrotik_routeros":
             return ntc.validate_routeros(command)
-        return super().validate_read_command(command)
+        cmd, err = super().validate_read_command(command)
+        if cmd and self.ntc == "fortinet":
+            head = " ".join(cmd.split("|")[0].lower().split())
+            if not any(head == g or head.startswith(g + " ") for g in _FORTINET_GETS):
+                return None, (
+                    "FortiGate 'get' prints configuration, so only these are allowed: "
+                    + ", ".join(_FORTINET_GETS)
+                )
+        return cmd, err
 
     def identity(self, results: list[CommandResult]) -> Identity:
         cap = self.capabilities()[VERSION]

@@ -349,7 +349,13 @@ async def test_unparseable_version_keeps_raw(ios_session: Any) -> None:
         ("/ppp secret print", False),  # prints secrets
         ("/interface wireguard print", False),
         ("/snmp community print", False),
-        ("/user print", True),
+        ("/user print", False),  # not on the read list
+        ("/interface l2tp-client print detail", False),  # holds a password
+        ("/tool e-mail print", False),
+        ("/system script print", False),
+        ("/routing ospf interface print", False),
+        ("/interface bridge host print terse without-paging", True),
+        ("/system resource print", True),
         ("/export", False),
         ("/system reboot", False),
         ("/ip address set 0 address=1.1.1.1", False),
@@ -370,6 +376,15 @@ def test_panos_config_and_fortigate_show_refused() -> None:
     forti = get_driver("netmiko:fortinet")
     assert forti.validate_read_command("show full-configuration")[0] is None
     assert forti.validate_read_command("get system status")[0] == "get system status"
+    assert forti.validate_read_command("get router info routing-table all")[0]
+    for cmd in (
+        "get system admin",
+        "get vpn certificate local",
+        "get user local",
+        "get system statusx",
+        "get vpn ssl settings",
+    ):
+        assert forti.validate_read_command(cmd)[0] is None, cmd
 
 
 # --- FortiGate session never writes configuration -----------------------------------
@@ -436,6 +451,14 @@ def test_vendor_secrets_are_redacted(line: str) -> None:
     out = redact_config(line)
     assert "SECRETVALUE" not in out and MASK in out
     assert redact_config(out) == out  # idempotent
+
+
+def test_pem_private_keys_are_redacted() -> None:
+    key = "-----BEGIN ENCRYPTED PRIVATE KEY-----\nMIIFSECRETVALUE\nabc\n"
+    whole = f'set private-key "{key}-----END ENCRYPTED PRIVATE KEY-----"\nnext\n'
+    out = redact_config(whole)
+    assert "SECRETVALUE" not in out and "next" in out and redact_config(out) == out
+    assert "SECRETVALUE" not in redact_config(f'set private-key "{key}')  # cut off
 
 
 def test_running_config_capability_redacts() -> None:

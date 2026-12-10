@@ -1226,13 +1226,31 @@ _ROUTEROS_BLOCKED_MENUS: Final = (
     "secret", "security-profile", "wireguard", "snmp", "ipsec", "radius", "certificate",
     "user-manager", "hotspot", "password", "wifi", "wireless", "file",
 )  # fmt: skip
-_ROUTEROS_RE: Final = re.compile(r"^/[a-z0-9][a-z0-9/ \-]*\bprint\b[a-z0-9 \-]*$")
+_ROUTEROS_RE: Final = re.compile(
+    r"^(/[a-z0-9][a-z0-9/ \-]*?) print(?: (?:detail|terse|brief|without-paging))*$"
+)
+# Menus that may be printed: exact paths only. Anything else (tunnels and PPP
+# clients with passwords, e-mail, scripts, routing auth keys, ...) is refused,
+# so a menu added in a future RouterOS release is refused until listed here.
+_ROUTEROS_MENUS: Final = frozenset(
+    {
+        "/interface", "/interface ethernet", "/interface vlan", "/interface bonding",
+        "/interface bridge", "/interface bridge port", "/interface bridge host",
+        "/interface bridge vlan", "/interface list", "/interface list member",
+        "/ip address", "/ip arp", "/ip route", "/ip neighbor", "/ip pool",
+        "/ip dhcp-server lease", "/ip dhcp-client",
+        "/ipv6 address", "/ipv6 route", "/ipv6 neighbor", "/routing route",
+        "/system resource", "/system identity", "/system routerboard", "/system health",
+        "/system clock", "/system package", "/system license", "/log",
+    }
+)  # fmt: skip
 
 
 def validate_routeros(command: str) -> tuple[str | None, str | None]:
     """RouterOS: only '/<menu path> print [detail|terse|brief|without-paging]'."""
     cmd = " ".join(command.split()).lower()
-    if not _ROUTEROS_RE.match(cmd):
+    m = _ROUTEROS_RE.match(cmd)
+    if not m:
         return None, (
             "Only read-only RouterOS commands of the form '/<menu> print "
             "[detail|terse|brief|without-paging]' are allowed (no 'where' filters)."
@@ -1242,6 +1260,11 @@ def validate_routeros(command: str) -> tuple[str | None, str | None]:
         return None, "Only 'print' is allowed on RouterOS."
     if any(b in w for w in words for b in _ROUTEROS_BLOCKED_MENUS):
         return None, "That RouterOS menu prints secrets and is blocked by this server."
+    if m.group(1) not in _ROUTEROS_MENUS:
+        return None, (
+            "That RouterOS menu is not on this server's read list. Allowed: "
+            + ", ".join(sorted(_ROUTEROS_MENUS))
+        )
     return cmd, None
 
 

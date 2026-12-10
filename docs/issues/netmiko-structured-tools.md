@@ -73,12 +73,16 @@ Text tools (running config, logs, NTP, spanning tree) are listed where offered.
   `config system console` / `set output standard` and restores it at logout.
   That is a configuration change. Our FortiGate session never sends it: if the
   console output is `more`, the connection is refused with the one-time setting
-  for the operator to apply. `run_show_command` allows `get` only.
+  for the operator to apply. `run_show_command` allows only a fixed list of
+  operational `get` commands, since other `get` paths print configuration.
 - **MikroTik RouterOS.** Commands are menu paths. Only
-  `/<menu> print [detail|terse|brief|without-paging]` is allowed: no `set`,
-  `add`, `remove`, `export`, `where` filters, or `;`. Menus whose print shows
-  secrets (PPP secrets, WireGuard, Wi-Fi security profiles, SNMP, IPsec,
-  RADIUS, certificates, files) are refused.
+  `/<menu> print [detail|terse|brief|without-paging]` is allowed, and only for
+  a fixed list of menus (interfaces, bridge, IP/IPv6 addresses, ARP, routes,
+  neighbours, DHCP leases, system resource/identity/health, log): no `set`,
+  `add`, `remove`, `export`, `where` filters, or `;`. A secret-menu deny list
+  (PPP secrets, WireGuard, Wi-Fi, SNMP, IPsec, RADIUS, certificates, files)
+  stays as a second check.
+- **PEM private keys** in any output are masked as a whole block.
 - **PAN-OS.** `show config ...` is refused through this server.
 - **Redaction** also covers Comware/Huawei `cipher`/`irreversible-cipher`/
   `simple`/`hash` values, FortiOS `ENC` values, `passwd`/`psksecret`, Junos

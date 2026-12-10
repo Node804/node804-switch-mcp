@@ -102,10 +102,13 @@ Read-only notes for these OSes:
 - **FortiGate**: set the console to standard output once (`config system
   console` / `set output standard` / `end`, under `config global` with VDOMs).
   Netmiko would otherwise change it at every login; this server refuses the
-  session instead. `run_show_command` accepts `get` commands; running config
-  and logs are not offered.
+  session instead. `run_show_command` accepts only operational `get` commands
+  (`get system status`, `get system interface`, `get router info ...`, ...),
+  because other `get` paths print configuration. Running config and logs are
+  not offered.
 - **MikroTik**: `run_show_command` accepts `/<menu> print [detail|terse|...]`
-  only, and refuses menus whose output contains secrets.
+  only, for a fixed list of menus (interfaces, bridge, IP addresses/ARP/routes,
+  neighbours, DHCP leases, system resource/identity/health, log).
 - **PAN-OS**: config and logs are not offered here (`show config` is refused);
   use the PAN-OS MCP server for those.
 
