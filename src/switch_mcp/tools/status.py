@@ -23,6 +23,7 @@ from ..config.switches import (
 from ..config_redact import redact_config
 from ..drivers import base as caps
 from ..drivers import list_drivers
+from ..drivers.ntc import NETMIKO_TO_NTC, structured_capabilities
 from ..parsing import filter_lines
 from ..transports.ssh import default_known_hosts_path
 from ._common import SwitchParam, ToolContext, execute
@@ -131,7 +132,15 @@ def register_status_tools(ctx: ToolContext, *, audit_sink: AuditSink) -> None:
             "netmiko_fallback": {
                 "device_types": len(list_netmiko_types()),
                 "platform_form": "netmiko:<device_type>",
-                "supports": "run_show_command only; structured tools need one of our drivers",
+                "supports": (
+                    "Structured tools via community ntc-templates parsers on the types "
+                    "listed in 'structured'; CLI text tools (run_show_command, running "
+                    "config, logs) on every type. Unrecognised output returns "
+                    "parse_warning + raw."
+                ),
+                "structured": {
+                    t: sorted(structured_capabilities(t)) for t in sorted(NETMIKO_TO_NTC)
+                },
             },
         }
 

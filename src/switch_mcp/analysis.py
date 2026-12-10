@@ -304,6 +304,11 @@ _SEV_CANON: Final = {
     "6": "info", "7": "debug",
 }  # fmt: skip
 _PROBLEM_SEVS: Final = {"emerg", "alert", "crit", "err", "warning"}
+# Numeric severity in the message tag: Cisco / Arista / NX-OS "%LINK-3-UPDOWN:",
+# HPE Comware / Huawei "IFNET/3/PHY_UPDOWN" (also "%%10IFNET/3/..." on Comware).
+_LOG_TAG_SEV_RE: Final = re.compile(
+    r"%[A-Z][\w]*-([0-7])-[A-Z][\w]*:|\b[A-Z][A-Z0-9_]*/([0-7])/[A-Za-z]"
+)
 
 
 def summarize_logs(
@@ -318,9 +323,13 @@ def summarize_logs(
         ignored, lines = len(lines) - len(kept), kept
     for line in lines:
         m = _LOG_SEV_RE.search(line)
-        if not m:
-            continue
-        sev = m.group(1).lower()
+        if m:
+            sev = m.group(1).lower()
+        else:
+            t = _LOG_TAG_SEV_RE.search(line)
+            if not t:
+                continue
+            sev = t.group(1) or t.group(2)
         sev = _SEV_CANON.get(sev, sev)
         counts[sev] = counts.get(sev, 0) + 1
         if sev in _PROBLEM_SEVS:
@@ -344,6 +353,35 @@ def ntp_state(text: str) -> dict[str, Any]:
         return {"synced": True, "peer": cx.group(1), "stratum": int(cx.group(2))}
     if re.search(r"(?im)^\s*Not synchronized with an NTP server", text):
         return {"synced": False, "peers_configured": "NTP" in text}
+    # Cisco IOS "show ntp status": "Clock is synchronized, stratum 3, reference is 10.0.0.1"
+    ios = re.search(r"(?im)^\s*Clock is (synchronized|unsynchronized)\b(.*)$", text)
+    if ios:
+        ios_state: dict[str, Any] = {"synced": ios.group(1).lower() == "synchronized"}
+        st = re.search(r"stratum (\d+)", ios.group(2))
+        ref = re.search(r"reference is (\S+?),?\s*$", ios.group(2))
+        if ios_state["synced"] and st:
+            ios_state["stratum"] = int(st.group(1))
+        if ios_state["synced"] and ref:
+            ios_state["peer"] = ref.group(1)
+        return ios_state
+    # Arista "show ntp status": "synchronised to NTP server (10.0.0.1) at stratum 2"
+    eos = re.search(r"(?im)^\s*synchroni[sz]ed to NTP server \((\S+)\) at stratum (\d+)", text)
+    if eos:
+        return {"synced": True, "peer": eos.group(1), "stratum": int(eos.group(2))}
+    if re.search(r"(?im)^\s*unsynchroni[sz]ed\b", text):
+        return {"synced": False, "peers_configured": True}
+    # HPE Comware "display ntp-service status" / Huawei "display ntp status":
+    # "Clock status: synchronized" (or "unsynchronized"), "Reference clock ID: x".
+    cw = re.search(r"(?im)^\s*Clock status\s*:\s*(\S+)", text)
+    if cw:
+        cw_state: dict[str, Any] = {"synced": cw.group(1).lower() == "synchronized"}
+        ref = re.search(r"(?im)^\s*Reference clock ID\s*:\s*(\S+)", text)
+        st = re.search(r"(?im)^\s*Clock stratum\s*:\s*(\d+)", text)
+        if cw_state["synced"] and ref:
+            cw_state["peer"] = ref.group(1)
+        if cw_state["synced"] and st:
+            cw_state["stratum"] = int(st.group(1))
+        return cw_state
     sync = re.search(r"(?im)^\s*Synchronization Status\s*:\s*(\S+)", text)
     if sync:
         state: dict[str, Any] = {"synced": sync.group(1).lower() == "synchronized"}
@@ -363,7 +401,8 @@ def ntp_state(text: str) -> dict[str, Any]:
         s = line.strip()
         if s.startswith("*") and len(s) > 1:
             parts = s[1:].split()
-            out: dict[str, Any] = {"synced": True, "peer": parts[0]}
+            # Cisco marks configured peers '~' ("*~10.0.0.1").
+            out: dict[str, Any] = {"synced": True, "peer": parts[0].lstrip("~")}
             if len(parts) > 2 and parts[2].isdigit():
                 out["stratum"] = int(parts[2])
             return out

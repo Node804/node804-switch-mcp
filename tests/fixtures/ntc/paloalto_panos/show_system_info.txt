@@ -1,0 +1,17 @@
+
+hostname: pa-lf-01
+ip-address: 10.0.0.2
+netmask: 255.255.255.0
+default-gateway: 10.0.0.1
+mac-address: 00:1b:17:00:01:10
+uptime: 12 days, 3:04:05
+family: 400
+model: PA-440
+serial: 012801000001
+vm-license: none
+vm-mode: none
+sw-version: 11.1.4-h7
+platform-family: 400
+vpn-disable-mode: off
+multi-vsys: off
+operational-mode: normal

@@ -1,0 +1,5 @@
+ 0  R  name=ether1 default-name=ether1 type=ether mtu=1500 actual-mtu=1500 l2mtu=1592 max-l2mtu=9796 mac-address=48:A9:8A:00:00:01 last-link-up-time=2026-12-01 08:00:00 link-downs=1
+ 1  RS comment=to-ap name=ether2 default-name=ether2 type=ether mtu=1500 actual-mtu=1500 l2mtu=1592 max-l2mtu=9796 mac-address=48:A9:8A:00:00:02 last-link-up-time=2026-12-01 08:00:00 link-downs=3
+ 2   S name=ether3 default-name=ether3 type=ether mtu=1500 actual-mtu=1500 l2mtu=1592 max-l2mtu=9796 mac-address=48:A9:8A:00:00:03 link-downs=0
+ 3  X  name=ether4 default-name=ether4 type=ether mtu=1500 actual-mtu=1500 l2mtu=1592 max-l2mtu=9796 mac-address=48:A9:8A:00:00:04 link-downs=0
+ 4  R  name=bridge type=bridge mtu=auto actual-mtu=1500 l2mtu=1592 mac-address=48:A9:8A:00:00:01 link-downs=0

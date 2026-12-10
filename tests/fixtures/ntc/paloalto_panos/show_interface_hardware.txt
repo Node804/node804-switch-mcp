@@ -1,0 +1,8 @@
+total configured hardware interfaces: 4
+
+name                    id    speed/duplex/state            mac address
+--------------------------------------------------------------------------------
+ethernet1/1             16    1000/full/up                  00:1b:17:00:01:10
+ethernet1/2             17    1000/full/up                  00:1b:17:00:01:11
+ethernet1/3             18    [n/a]/[n/a]/down              00:1b:17:00:01:12
+ae1                     32    [n/a]/[n/a]/up                00:1b:17:00:01:20

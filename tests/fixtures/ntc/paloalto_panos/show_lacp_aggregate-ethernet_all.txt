@@ -1,0 +1,19 @@
+LACP:
+****************************************************************************
+AE group: ae1
+Members:                         Bndl Rx state      Mux state    Sel state
+    ethernet1/5                  yes  Current       Collecting_distributing Selected
+    ethernet1/6                  no   Port_disabled Detached     Unselected
+Status:                          Enabled
+Mode:                            Active
+Rate:                            Fast
+Max-port:                        8
+Fast-failover:                   Disabled
+Pre-negotiation:                 Disabled
+Local:      System Priority:     32768
+            System MAC:          00:1b:17:00:01:20
+            Key:                 49
+Partner:    System Priority:     32768
+            System MAC:          00:11:22:33:44:00
+            Key:                 2
+****************************************************************************

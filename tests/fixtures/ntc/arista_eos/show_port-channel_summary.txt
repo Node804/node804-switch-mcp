@@ -1,0 +1,17 @@
+                 Flags
+------------------------ ---------------------------- -------------------------
+  a - LACP Active          p - LACP Passive           * - static fallback
+  F - Fallback enabled     f - Fallback configured    ^ - individual fallback
+  U - In Use               D - Down
+  + - In-Sync              - - Out-of-Sync            i - incompatible with agg
+  P - bundled in Po        s - suspended              G - Aggregable
+  I - Individual           S - ShortTimeout           w - wait for agg
+  E - Inactive. The number of configured port channels exceeds the config limit
+  M - Exceeds maximum weight
+
+Number of channels in use: 1
+Number of aggregators: 1
+
+   Port-Channel       Protocol    Ports
+------------------ -------------- ------------------
+   Po1(U)             LACP(a)     Et49(PG+) Et50(D)

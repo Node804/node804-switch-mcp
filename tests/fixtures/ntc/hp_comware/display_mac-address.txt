@@ -1,0 +1,4 @@
+MAC Address      VLAN ID  State            Port/NickName            Aging
+0011-2233-4455   1        Learned          XGE1/0/49                Y
+00aa-bbcc-ddee   10       Learned          GE1/0/1                  Y
+00de-adbe-ef01   10       Learned          BAGG1                    Y

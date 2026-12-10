@@ -1,0 +1,7 @@
+total configured logical interfaces: 3
+
+name                id    vsys zone             forwarding               tag    address
+------------------- ----- ---- ---------------- ------------------------ ------ ------------------
+ethernet1/1         16    1    untrust          vr:default               0      203.0.113.2/29
+ethernet1/2         17    1    trust            vr:default               0      10.10.0.1/24
+ethernet1/3         18    1                     N/A                      0      N/A

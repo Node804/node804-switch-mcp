@@ -16,6 +16,11 @@ for 175+ device types. This wrapper adds what Netmiko does not do by default:
   :attr:`CommandResult.error` instead of being returned as output.
 * **Timeouts** use ``SWITCH_API_TIMEOUT`` per command (Netmiko's default is 10 s;
   some reads, e.g. a full ProCurve event log, take longer).
+* **No configuration writes during login.** Netmiko's FortiGate session turns
+  paging off by changing the global console setting (``config system console``
+  / ``set output standard``) and changes it back at logout. That is a config
+  change, so FortiGates connect through :func:`read_only_class`: when the console
+  is not already ``standard`` the session is refused with instructions instead.
 """
 
 from __future__ import annotations
@@ -37,6 +42,42 @@ GENERIC_ERROR_RE: Final = re.compile(
     r"Invalid input.*|Unrecognized command.*|Unknown command.*|Error:.*|"
     r"\^$)"
 )
+
+
+FORTINET_CONSOLE_MSG: Final = (
+    "FortiGate console output is 'more' (paged). Netmiko would change it to "
+    "'standard' for the session, which writes the configuration; this server is "
+    "read-only and will not. Set it once on the FortiGate: 'config system console' / "
+    "'set output standard' / 'end' (under 'config global' with VDOMs)."
+)
+
+
+class ReadOnlyRefusal(Exception):
+    """A Netmiko session would have to change configuration to proceed."""
+
+
+def read_only_class(device_type: str) -> type[Any] | None:
+    """A Netmiko connection class that never writes configuration, for device
+    types whose stock Netmiko session would (None = the stock class is fine)."""
+    if not device_type.startswith("fortinet"):
+        return None
+    from netmiko.fortinet.fortinet_ssh import FortinetSSH
+
+    class ReadOnlyFortinetSSH(FortinetSSH):
+        def disable_paging(self, *_a: Any, **_k: Any) -> str:
+            if self._output_mode != "standard":
+                # Raised during login, so no caller holds this connection: close it.
+                with suppress(Exception):
+                    self.disconnect()
+                raise ReadOnlyRefusal(FORTINET_CONSOLE_MSG)
+            return ""
+
+        def cleanup(self, command: str = "exit") -> None:
+            # Nothing was changed at login, so there is nothing to restore.
+            self._original_output_mode = "standard"
+            super().cleanup(command=command)
+
+    return ReadOnlyFortinetSSH
 
 
 class NetmikoTransport(Transport):
@@ -99,7 +140,7 @@ class NetmikoTransport(Transport):
         else:
             from netmiko import ConnectHandler  # local import: slow to import
 
-            factory = ConnectHandler
+            factory = read_only_class(self.device_type) or ConnectHandler
         try:
             conn = factory(**self._params())
         except Exception as err:  # netmiko wraps paramiko errors in several types
@@ -170,6 +211,8 @@ class NetmikoTransport(Transport):
 
 
 def _as_transport_error(err: Exception, host: str, known_hosts: Path) -> TransportError:
+    if isinstance(err, ReadOnlyRefusal):
+        return TransportError(f"{host}: {err}")
     msg = redact_exception(err)
     low = msg.lower()
     name = type(err).__name__.lower()

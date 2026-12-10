@@ -1,0 +1,22 @@
+Interface Ethernet1 detected 1 LLDP neighbors:
+
+  Neighbor 001c.7300.0001/"Ethernet49/1", age 3 seconds
+  Discovered 1 day, 2:03:04 ago; Last changed 1 day, 2:03:04 ago
+  - Chassis ID type: MAC address (4)
+    Chassis ID     : 001c.7300.0001
+  - Port ID type: Interface name (5)
+    Port ID        : "Ethernet49/1"
+  - Time To Live: 120 seconds
+  - Port Description: "to-leaf1"
+  - System Name: "spine1"
+  - System Description: "Arista Networks EOS version 4.28.3M running on an Arista Networks DCS-7050SX3-48YC8"
+  - System Capabilities : Bridge, Router
+    Enabled Capabilities: Bridge, Router
+  - Management Address Subtype: IPv4 (1)
+    Management Address        : 10.0.0.11
+    Interface Number Subtype  : ifIndex (2)
+    Interface Number          : 999001
+    OID String                :
+
+Interface Ethernet2 detected 0 LLDP neighbors:
+

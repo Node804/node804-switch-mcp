@@ -34,11 +34,18 @@ def test_platform_resolution(given: str, expected: str | None) -> None:
     assert canonical_platform(given) == expected
 
 
-def test_generic_driver_is_cli_only_and_uses_vendor_read_verb() -> None:
+def test_generic_driver_capabilities_and_vendor_read_verb() -> None:
     ios = get_driver("cisco_ios")
     huawei = get_driver("huawei")
+    other = get_driver("dell_os10")  # no ntc-templates coverage
     assert ios is not None and is_generic(ios)
-    assert set(ios.capabilities()) == {"version"}
+    # ntc-templates coverage: the structured tools the composite diagnostics use.
+    assert {"interfaces", "interfaces_detail", "lldp_neighbors", "mac_table", "arp"} <= set(
+        ios.capabilities()
+    )
+    # Uncovered OS: text tools only, nothing structured guessed.
+    assert other is not None
+    assert set(other.capabilities()) == {"version", "running_config", "logs"}
     assert ios.validate_read_command("show ip interface brief")[0] is not None
     assert ios.validate_read_command("configure terminal")[0] is None
     assert huawei is not None and huawei.read_verbs == ("display",)

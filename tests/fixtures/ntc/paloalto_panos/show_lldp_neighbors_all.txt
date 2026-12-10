@@ -1,0 +1,22 @@
+Local information:
+Index 1
+  Local interface: ethernet1/2
+  Local Port ID: ethernet1/2
+  Neighbor information:
+    Chassis type: MAC address
+    Chassis ID: 00:11:22:33:44:55
+    Port type: Interface name
+    Port ID: 1/1/48
+    Port description: to-pa
+    TTL: 120
+    System name: core-6300
+    System description: Aruba JL659A 6300M
+    System capabilities:
+      Supported: Bridge, Router
+      Enabled: Bridge, Router
+    Management address type: ipv4
+    Management address: 10.10.0.2
+    Interface number: 48
+    Interface type: ifIndex
+    oid: 
+

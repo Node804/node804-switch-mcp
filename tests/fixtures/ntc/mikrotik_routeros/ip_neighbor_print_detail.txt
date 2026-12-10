@@ -1,0 +1,3 @@
+ 0 interface=ether2,bridge address=10.20.0.5 address4=10.20.0.5 mac-address=24:5A:4C:00:00:05 identity="ap-office" platform="" version="" age=24s uptime=1w2d system-description="UAP-AC-Pro" system-caps=bridge,wlan-ap system-caps-enabled=bridge,wlan-ap interface-name="eth0"
+
+ 1 interface=ether1 address=10.20.0.1 address4=10.20.0.1 mac-address=00:11:22:33:44:55 identity="core-sw" platform="MikroTik" version="7.14.3 (stable)" unpack=none age=10s uptime=3w board="CCR2004-16G-2S+" ipv6=no interface-name="sfp-sfpplus1" system-caps=bridge,router system-caps-enabled=bridge,router

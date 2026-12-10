@@ -1,0 +1,12 @@
+
+Age Time (seconds)............................. 1200
+Response Time (seconds)........................ 1
+Retries........................................ 4
+Cache Size..................................... 896
+Dynamic Renew Mode ............................ Enable
+Total Entry Count Current / Peak .............. 2 / 4
+Static Entry Count Configured / Active / Max .. 0 / 0 / 64
+
+  IP Address       MAC Address        Interface    Type      Age
+---------------  -----------------  -----------  --------  -----------
+10.20.0.1        00:11:22:33:44:55  0/3          Dynamic   0h 1m 12s

@@ -1,13 +1,13 @@
-"""Generic CLI-only driver for any Netmiko device type we have no driver for.
+"""Generic driver for any Netmiko device type we have no driver for.
 
-Platform name: ``netmiko:<device_type>`` (e.g. ``netmiko:cisco_ios``). The
-switch is reachable over SSH via Netmiko and ``run_show_command`` works
-(read-only verbs only). Structured tools (health summary, find_host, ...) report
-"not supported on platform netmiko:<type>" until a real driver is written and
-verified against that OS's output — they never guess.
+Platform name: ``netmiko:<device_type>`` (e.g. ``netmiko:cisco_ios``). The switch
+is reached over SSH via Netmiko; ``run_show_command`` works (read-only verbs only)
+and so do the text tools (running config, redacted; logs).
 
-``check_connectivity`` / ``get_version`` return the raw version text, since
-there is no parser to extract model and firmware.
+For common switch OSes (Cisco IOS/IOS-XE/NX-OS, Arista EOS, Junos, HPE Comware,
+Huawei VRP) the structured tools are answered through ntc-templates parsers
+(:mod:`.ntc`), so health summaries, find_host and topology include these
+switches. Anything without a template reports "not supported" — never guessed.
 """
 
 from __future__ import annotations
@@ -16,12 +16,23 @@ import re
 from typing import Any, Final
 
 from ..transports.base import CommandResult
+from . import ntc
 from .base import VERSION, Capability, CapArgs, Identity, SwitchDriver
 
 PREFIX: Final = "netmiko:"
 
-# Vendors whose read command is not "show".
-_DISPLAY_VENDORS: Final = ("huawei", "hp_comware", "h3c")
+# Version command where it is not "<verb> version".
+_VERSION_CMD: Final = {
+    "fortinet": "get system status",
+    "mikrotik_routeros": "/system resource print",
+    "paloalto_panos": "show system info",
+}
+# Read commands refused per platform, on top of ALWAYS_BLOCKED_READS. PAN-OS
+# config is XML with password hashes and encrypted keys; FortiOS 'get' variants
+# that print certificates / admin entries are covered by redaction.
+_BLOCKED: Final = {
+    "paloalto_panos": ("show config",),
+}
 
 
 def netmiko_device_types() -> frozenset[str]:
@@ -34,7 +45,7 @@ def netmiko_device_types() -> frozenset[str]:
 
 
 def _read_verbs(device_type: str) -> tuple[str, ...]:
-    return ("display",) if device_type.startswith(_DISPLAY_VENDORS) else ("show",)
+    return (ntc.read_verb(device_type),)
 
 
 def _parse_version(results: list[CommandResult], _args: CapArgs | None = None) -> dict[str, Any]:
@@ -48,7 +59,8 @@ def _parse_version(results: list[CommandResult], _args: CapArgs | None = None) -
 
 
 class NetmikoGenericDriver(SwitchDriver):
-    """CLI-only access through Netmiko for one device type."""
+    """Netmiko session for one device type; structured tools where ntc-templates
+    covers the OS (see :mod:`.ntc`), CLI text tools otherwise."""
 
     supported_transports = ("ssh",)
     default_transport = "ssh"
@@ -57,27 +69,83 @@ class NetmikoGenericDriver(SwitchDriver):
         self.device_type = device_type
         self.netmiko_device_type = device_type
         self.platform = f"{PREFIX}{device_type}"  # type: ignore[misc]
-        self.display_name = f"Netmiko '{device_type}' (CLI only, no structured parsers)"  # type: ignore[misc]
         self.read_verbs = _read_verbs(device_type)  # type: ignore[misc]
-        self.notes = (  # type: ignore[misc]
-            "Generic Netmiko session: run_show_command works; structured tools are not "
-            "supported until a driver for this OS is written and verified."
-        )
+        self.ntc = ntc.ntc_platform(device_type)
+        self.blocked_read_commands = _BLOCKED.get(self.ntc or "", ())  # type: ignore[misc]
+        self._caps: dict[str, Capability] | None = None
+        if self.ntc:
+            self.display_name = (  # type: ignore[misc]
+                f"Netmiko '{device_type}' (structured via ntc-templates '{self.ntc}')"
+            )
+            self.notes = (  # type: ignore[misc]
+                "Generic Netmiko session. Structured tools parse the switch's output with "
+                "community ntc-templates parsers (not verified against this fleet); a "
+                "format they don't match returns parse_warning + raw, never an empty "
+                "answer. Tools without a template say 'not supported'."
+            )
+        else:
+            self.display_name = f"Netmiko '{device_type}' (CLI only, no structured parsers)"  # type: ignore[misc]
+            self.notes = (  # type: ignore[misc]
+                "Generic Netmiko session: run_show_command, running config (redacted) and "
+                "logs work; structured tools are not supported until ntc-templates "
+                "coverage or a driver for this OS is added."
+            )
 
     def capabilities(self) -> dict[str, Capability]:
-        verb = self.read_verbs[0]
-        return {
-            VERSION: Capability(VERSION, "single", lambda _a: [f"{verb} version"], _parse_version)
-        }
+        if self._caps is None:
+            verb = self.read_verbs[0]
+            version_cmd = _VERSION_CMD.get(self.ntc or "", f"{verb} version")
+            caps: dict[str, Capability] = {
+                VERSION: Capability(VERSION, "single", lambda _a: [version_cmd], _parse_version)
+            }
+            caps.update(ntc.text_capabilities(verb, self.ntc))
+            structured = ntc.structured_capabilities(self.device_type)
+            if VERSION in structured:
+                structured[VERSION] = _with_raw_version(structured[VERSION])
+            caps.update(structured)
+            self._caps = caps
+        return self._caps
+
+    def validate_read_command(self, command: str) -> tuple[str | None, str | None]:
+        if self.ntc == "mikrotik_routeros":
+            return ntc.validate_routeros(command)
+        return super().validate_read_command(command)
 
     def identity(self, results: list[CommandResult]) -> Identity:
-        v = _parse_version(results)
-        raw = str(v.get("raw") or "")
+        cap = self.capabilities()[VERSION]
+        v: dict[str, Any] = {}
+        if cap.parse is not None:
+            try:
+                v = dict(cap.parse(results, {}) or {})
+            except Exception:  # a template mismatch must not break connectivity checks
+                v = _parse_version(results)
+        raw = str(v.get("raw") or _parse_version(results).get("raw") or "")
         return Identity(
             hostname=v.get("hostname"),
+            model=v.get("model"),
+            software_version=v.get("software_version"),
+            serial=v.get("serial"),
             uptime=v.get("uptime"),
             extra={"version_text": raw.splitlines()[0] if raw else None},
         )
+
+
+def _with_raw_version(cap: Capability) -> Capability:
+    """Template-parsed version, falling back to the raw text when the template
+    doesn't match this OS release (a version answer must never come back empty)."""
+    inner = cap.parse
+    assert inner is not None
+
+    def parse(results: list[CommandResult], args: CapArgs | None = None) -> dict[str, Any]:
+        try:
+            parsed = dict(inner(results, args or {}) or {})
+        except Exception:
+            parsed = {}
+        return parsed or _parse_version(results)
+
+    return Capability(
+        cap.name, cap.shape, cap.build, parse, lean_fields=None, description=cap.description
+    )
 
 
 __all__ = ["PREFIX", "NetmikoGenericDriver", "netmiko_device_types"]

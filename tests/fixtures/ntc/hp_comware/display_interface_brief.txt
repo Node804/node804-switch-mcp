@@ -1,0 +1,19 @@
+Brief information on interfaces in route mode:
+Link: ADM - administratively down; Stby - standby
+Protocol: (s) - spoofing
+Interface            Link Protocol Primary IP      Description
+InLoop0              UP   UP(s)    --
+NULL0                UP   UP(s)    --
+Vlan1                UP   UP       10.0.0.5        mgmt
+
+Brief information on interfaces in bridge mode:
+Link: ADM - administratively down; Stby - standby
+Speed: (a) - auto
+Duplex: (a)/A - auto; H - half; F - full
+Type: A - access; T - trunk; H - hybrid
+Interface            Link Speed   Duplex Type PVID Description
+BAGG1                UP   2G(a)   F(a)   T    1    to-core
+GE1/0/1              UP   1G(a)   F(a)   A    10   PC-201
+GE1/0/2              DOWN auto    A      A    10
+GE1/0/3              ADM  auto    A      A    1    spare
+XGE1/0/49            UP   10G     F      T    1    uplink

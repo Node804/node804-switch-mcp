@@ -1,0 +1,2 @@
+ 0 DC address=10.20.0.1 mac-address=00:11:22:33:44:55 interface=bridge published=no
+ 1 DC address=10.20.0.5 mac-address=24:5A:4C:00:00:05 interface=bridge published=no

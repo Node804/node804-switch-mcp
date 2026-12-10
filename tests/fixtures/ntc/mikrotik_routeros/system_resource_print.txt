@@ -1,0 +1,17 @@
+                   uptime: 2w3d4h5m6s
+                  version: 7.14.3 (stable)
+               build-time: Apr/17/2024 12:47:58
+         factory-software: 7.5
+              free-memory: 820.4MiB
+             total-memory: 1024.0MiB
+                      cpu: ARM64
+                cpu-count: 4
+            cpu-frequency: 1400MHz
+                 cpu-load: 3%
+           free-hdd-space: 98.1MiB
+          total-hdd-space: 128.0MiB
+  write-sect-since-reboot: 5016
+         write-sect-total: 1234567
+        architecture-name: arm64
+               board-name: CRS326-24G-2S+
+                 platform: MikroTik

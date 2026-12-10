@@ -1,0 +1,23 @@
+Version: FortiGate-100F v7.2.8,build1639,240313 (GA.M)
+Security Level: 1
+Firmware Signature: certified
+Virus-DB: 92.03315(2024-04-23 14:24)
+Serial-Number: FG100FTK20000001
+BIOS version: 05000009
+System Part-Number: P24296-04
+Log hard disk: Not available
+Hostname: fw-lf-01
+Private Encryption: Disable
+Operation Mode: NAT
+Current virtual domain: root
+Max number of virtual domains: 10
+Virtual domains status: 1 in NAT mode, 0 in TP mode
+Virtual domain configuration: disable
+FIPS-CC mode: disable
+Current HA mode: standalone
+Branch point: 1639
+Release Version Information: GA
+FortiOS x86-64: Yes
+System time: Tue Dec  9 10:11:12 2026
+Last reboot reason: warm reboot
+

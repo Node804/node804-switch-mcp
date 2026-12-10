@@ -65,15 +65,55 @@ from an FS server-rack switch through an Aruba core to a CX closet port.
 |---|---|
 | `--platform arubaos-switch` / `aoscx` / `fsos` (or an alias) | Our driver: every tool, parsers verified on real output |
 | `--platform hp_procurve` / `aruba_aoscx` / `fiberstore_fsosv2` (Netmiko's names for OSes we cover) | Still **our** driver |
-| `--platform cisco_ios` (any Netmiko type we have no driver for) | `netmiko:cisco_ios`: **CLI only**. `run_show_command` works; structured tools say "not supported on this platform" rather than guess |
+| `--platform cisco_ios` (any Netmiko type we have no driver for) | `netmiko:cisco_ios`: structured tools parsed with ntc-templates where they cover the OS (table below), CLI tools otherwise |
 | `--platform netmiko:hp_procurve` | Netmiko generic, deliberately bypassing our driver |
-| `--platform auto` | Detected over SSH (Netmiko's detection, then our own `show version` signatures for OSes it misses, e.g. FSOS 3.x), then the rule above |
+| `--platform auto` (the default) | Detected over SSH (Netmiko's detection, then our own `show version` signatures for OSes it misses, e.g. FSOS 3.x), then the rule above. `setup add` saves the detected platform; an `auto` entry in the file is detected once per server run with that switch's own login |
+
+A detection failure is an error that tells you to set `--platform`; nothing is
+guessed.
+
+### Netmiko-only OSes: structured tools via ntc-templates
+
+For these OSes the structured tools (and so `get_health_summary`, `find_host`,
+`get_topology`, `find_problem_ports`) work by parsing the CLI with the
+community **ntc-templates** parsers Netmiko installs. Each tool uses one named
+template for one command, mapped to the same output as our own drivers.
+
+| Netmiko type | Structured tools |
+|---|---|
+| `cisco_ios`, `cisco_xe` | version, interfaces, interface detail + counters, LLDP, MAC, ARP, VLANs, routes, port-channels, IP interfaces |
+| `cisco_nxos` | the above + environment |
+| `arista_eos` | the Cisco IOS set + transceiver DOM |
+| `juniper_junos` | version, interfaces, LLDP, MAC, ARP, VLANs, LACP |
+| `hp_comware` | version, interfaces, interface detail, LLDP, MAC, ARP, VLANs, routes, IP interfaces |
+| `huawei`, `huawei_vrp` | version, interfaces (error counters), interface detail, LLDP, MAC, VLANs, Eth-Trunk |
+| `fortinet` | version, interfaces, IP interfaces, ARP, routes |
+| `mikrotik_routeros` | version, interfaces, neighbours, bridge MAC table, ARP, routes, IP addresses, VLANs |
+| `paloalto_panos` | version, interfaces, IP interfaces, LLDP, MAC, ARP, routes, LACP |
+| `ubiquiti_edgeswitch` / `ubiquiti_unifiswitch` | version, VLANs, ARP |
+| `ubiquiti_edgerouter` | version, interfaces, IP interfaces, ARP, routes |
+
+These parsers are community-maintained and have been tested here on sample
+output, not on live devices. Output in a layout a template doesn't recognise
+returns `parse_warning` + the raw text, never an empty list.
+
+Read-only notes for these OSes:
+
+- **FortiGate**: set the console to standard output once (`config system
+  console` / `set output standard` / `end`, under `config global` with VDOMs).
+  Netmiko would otherwise change it at every login; this server refuses the
+  session instead. `run_show_command` accepts `get` commands; running config
+  and logs are not offered.
+- **MikroTik**: `run_show_command` accepts `/<menu> print [detail|terse|...]`
+  only, and refuses menus whose output contains secrets.
+- **PAN-OS**: config and logs are not offered here (`show config` is refused);
+  use the PAN-OS MCP server for those.
 
 `node804-switch-setup detect <name>` runs the same detection read-only against
 an added switch and says whether it matches the configured platform.
 `node804-switch-setup platforms --netmiko` lists every Netmiko device type.
-Read-only rules still apply to Netmiko platforms (`show`, or `display` on
-Huawei/Comware).
+Read-only rules still apply to Netmiko platforms (`show`; `display` on
+Huawei/Comware; `get` on FortiGate; `print` on MikroTik).
 
 ### SSH engine (human opt-in)
 

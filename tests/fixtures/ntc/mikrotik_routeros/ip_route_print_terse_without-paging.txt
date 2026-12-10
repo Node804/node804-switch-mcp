@@ -1,0 +1,2 @@
+ 0 ADS  dst-address=0.0.0.0/0 gateway=10.20.0.1 gateway-status=10.20.0.1 reachable via  bridge distance=1 scope=30 target-scope=10
+ 1 ADC  dst-address=10.20.0.0/24 pref-src=10.20.0.2 gateway=bridge gateway-status=bridge reachable distance=0 scope=10
