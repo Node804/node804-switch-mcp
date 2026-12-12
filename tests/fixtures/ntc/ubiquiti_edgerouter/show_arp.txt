@@ -1,0 +1,3 @@
+Address                  HWtype  HWaddress           Flags Mask            Iface
+10.30.0.10               ether   00:50:56:01:00:0a   C                     eth1
+203.0.113.17             ether   00:11:22:33:44:01   C                     eth0

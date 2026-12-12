@@ -1,0 +1,11 @@
+
+maximum of entries supported :      2500
+default timeout:                    1800 seconds
+total ARP entries in table :        2
+total ARP entries shown :           2
+status: s - static, c - complete, e - expiring, i - incomplete
+
+interface         ip address      hw address        port              status   ttl
+--------------------------------------------------------------------------------
+ethernet1/1       203.0.113.1     00:11:22:33:44:01 ethernet1/1       c        1650
+ethernet1/2       10.10.0.2       00:11:22:33:44:55 ethernet1/2       c        1200

@@ -15,11 +15,9 @@ history and process listings) and stored in the OS keychain.
 from __future__ import annotations
 
 import argparse
-import contextlib
 import getpass
 import json
 import os
-import re
 import sys
 
 from node804_mcp_toolkit import resolve_tls_config
@@ -40,76 +38,12 @@ from .config.switches import (
     save_switch_entry,
     shared_password,
 )
+from .detect import detect_device_type as _detect
 from .drivers import base as caps
 from .drivers import canonical_platform, list_drivers
 from .drivers.registry import list_netmiko_types
 from .session import get_session
 from .transports.base import TransportError
-
-
-def _detect(host: str, port: int, logins: list[tuple[str, str]]) -> tuple[str | None, str]:
-    """Netmiko SSHDetect with each candidate login until one authenticates.
-    Returns (best device_type or None, message)."""
-    from netmiko import SSHDetect
-    from netmiko.exceptions import NetmikoAuthenticationException
-
-    last = "no login to try"
-    for username, password in logins:
-        try:
-            guesser = SSHDetect(
-                device_type="autodetect",
-                host=host,
-                port=port,
-                username=username,
-                password=password,
-                use_keys=False,
-                allow_agent=False,
-            )
-        except NetmikoAuthenticationException:
-            last = f"login as '{username}' failed"
-            continue
-        except Exception as err:
-            return None, f"could not connect: {type(err).__name__}"
-        try:
-            best = guesser.autodetect()
-            matches = ", ".join(
-                f"{dt} ({score})" for dt, score in guesser.potential_matches.items()
-            )
-            note = f"logged in as '{username}'; Netmiko candidates: {matches or 'none'}"
-            if not best:
-                # Netmiko has no signature for some OSes we support (its FSOS check
-                # misses the S5850C); try ours on the same session.
-                best = _our_signature(guesser)
-                if best:
-                    note += f"; matched our own signature for '{best}'"
-        finally:
-            with contextlib.suppress(Exception):
-                guesser.connection.disconnect()
-        return best, note
-    return None, last
-
-
-# 'show version' banners of OSes we have drivers for, mapped to a Netmiko name
-# that resolves to that driver. Used only when Netmiko's own detection finds nothing.
-_OUR_SIGNATURES: tuple[tuple[str, str], ...] = (
-    # FSOS 3.0 "Fiberstore Software,", 3.3 "FSOS Software,", older "FS Software,"
-    (r"(?im)^\s*(FS|FSOS|Fiberstore) Software,", "fiberstore_fsosv2"),
-    (r"(?im)ArubaOS-CX|\bAOS-CX\b", "aruba_aoscx"),
-    (r"(?im)Image stamp:.*\n.*\n\s*[A-Z]{1,2}\.1[56]\.\d\d", "hp_procurve"),
-)
-
-
-def _our_signature(guesser: object) -> str | None:
-    # SSHDetect closes its session when autodetect() finishes; its own command
-    # wrapper reopens it (the session's send_command would hit a closed socket).
-    try:
-        text = str(guesser._send_command_wrapper("show version"))  # type: ignore[attr-defined]
-    except Exception:
-        return None
-    for pattern, device_type in _OUR_SIGNATURES:
-        if re.search(pattern, text):
-            return device_type
-    return None
 
 
 def _candidate_logins(username: str | None, password: str | None) -> list[tuple[str, str]]:
@@ -289,8 +223,7 @@ def _cmd_test(a: argparse.Namespace) -> int:
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
-    load_switch_config()
+def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="node804-switch-setup",
         description=__doc__,
@@ -303,9 +236,9 @@ def main(argv: list[str] | None = None) -> int:
     add.add_argument("host")
     add.add_argument(
         "--platform",
-        default="fsos",
-        help="Driver name/alias (e.g. s5850c-12xms2c), a Netmiko device type "
-        "(netmiko:cisco_ios), or 'auto' to detect",
+        default="auto",
+        help="'auto' (default) detects the OS over SSH and saves what it finds; or a "
+        "driver name/alias (e.g. s5850c-12xms2c), or a Netmiko device type (netmiko:cisco_ios)",
     )
     add.add_argument("--username")
     add.add_argument("--password", action="store_true", help="Prompt for a per-switch password")
@@ -360,8 +293,12 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("name", nargs="?")
     t.add_argument("--show-raw", action="store_true")
     t.set_defaults(fn=_cmd_test)
+    return p
 
-    args = p.parse_args(argv)
+
+def main(argv: list[str] | None = None) -> int:
+    load_switch_config()
+    args = build_parser().parse_args(argv)
     try:
         return int(args.fn(args))
     except ValueError as err:

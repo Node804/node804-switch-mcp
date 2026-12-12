@@ -1,0 +1,10 @@
+
+--------------------------------------------------------------------------------
+Port          Name               Status    Vlan      Duplex  Speed   Type
+--------------------------------------------------------------------------------
+mgmt0         --                 connected routed    full    1000    --
+Eth1/1        to-esx01           connected 10        full    10G     10Gbase-SR
+Eth1/2        --                 notconnec 1         auto    auto    10Gbase-SR
+Eth1/3        spare              disabled  1         auto    auto    --
+Eth1/49       peer-link          connected trunk     full    40G     QSFP-40G-SR4
+Po10          vpc-peer-link      connected trunk     full    40G     --

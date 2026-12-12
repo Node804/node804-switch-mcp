@@ -31,7 +31,9 @@ _DRIVER_CLASSES: Final[tuple[type[SwitchDriver], ...]] = (
     AosCxDriver,
 )
 
-DEFAULT_PLATFORM: Final = "fsos"
+AUTO_PLATFORM: Final = "auto"
+"""Detect the OS over SSH (at add time by setup; on first use by the server)."""
+DEFAULT_PLATFORM: Final = AUTO_PLATFORM
 
 _instances: dict[str, SwitchDriver] = {}
 _lookup: dict[str, str] = {}
@@ -52,6 +54,8 @@ def _netmiko_type(key: str) -> str | None:
 
 def canonical_platform(platform: str | None) -> str | None:
     key = (platform or DEFAULT_PLATFORM).strip().lower()
+    if key == AUTO_PLATFORM:
+        return AUTO_PLATFORM
     if not key.startswith(PREFIX) and key in _lookup:
         return _lookup[key]
     dt = _netmiko_type(key)
@@ -61,7 +65,7 @@ def canonical_platform(platform: str | None) -> str | None:
 def get_driver(platform: str | None) -> SwitchDriver | None:
     """Resolve a platform name or alias (case-insensitive) to its driver."""
     canonical = canonical_platform(platform)
-    if canonical is None:
+    if canonical is None or canonical == AUTO_PLATFORM:
         return None
     if canonical.startswith(PREFIX):
         dt = canonical[len(PREFIX) :]
@@ -85,6 +89,7 @@ def list_netmiko_types() -> list[str]:
 
 
 __all__ = [
+    "AUTO_PLATFORM",
     "DEFAULT_PLATFORM",
     "canonical_platform",
     "get_driver",

@@ -1,0 +1,8 @@
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/1   Uplink to core     connected    trunk      a-full a-1000 10/100/1000BaseTX
+Gi1/0/2   PC-101             connected    10         a-half   a-10 10/100/1000BaseTX
+Gi1/0/3                      notconnect   10           auto   auto 10/100/1000BaseTX
+Gi1/0/4   spare              disabled     1            auto   auto 10/100/1000BaseTX
+Te1/1/1   Fiber uplink       connected    trunk        full    10G SFP-10GBase-SR
+Po1       to-core            connected    trunk      a-full a-1000

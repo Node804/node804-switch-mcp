@@ -1,0 +1,48 @@
+------------------------------------------------
+Local Intf: Gi1/0/1
+Chassis id: 0011.2233.4455
+Port id: Gi0/48
+Port Description: GigabitEthernet0/48
+System Name: core-sw1.example.local
+
+System Description:
+Cisco IOS Software, C2960X Software (C2960X-UNIVERSALK9-M), Version 15.2(7)E4, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2021 by Cisco Systems, Inc.
+Compiled Mon 29-Mar-21 21:05 by prod_rel_team
+
+Time remaining: 101 seconds
+System Capabilities: B,R
+Enabled Capabilities: B,R
+Management Addresses:
+    IP: 10.0.0.1
+Auto Negotiation - supported, enabled
+Physical media capabilities:
+    1000baseT(FD)
+Media Attachment Unit type: 30
+Vlan ID: 1
+
+------------------------------------------------
+Local Intf: Gi1/0/2
+Chassis id: 10.0.10.55
+Port id: 0011.aabb.ccdd
+Port Description - not advertised
+System Name: SEP0011AABBCCDD
+
+System Description:
+SIP75.8-5-3SR1S
+
+Time remaining: 150 seconds
+System Capabilities: B,T
+Enabled Capabilities: B,T
+Management Addresses:
+    IP: 10.0.10.55
+Auto Negotiation - supported, enabled
+Physical media capabilities:
+    1000baseT(FD)
+Media Attachment Unit type: 16
+Vlan ID: - not advertised
+
+
+Total entries displayed: 2
+

@@ -1,0 +1,11 @@
+Codes: K - kernel, C - connected, S - static, R - RIP, B - BGP
+       O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       > - selected route, * - FIB route, p - stale info
+
+IP Route Table for VRF "default"
+S    *> 0.0.0.0/0 [1/0] via 203.0.113.17, eth0
+C    *> 10.30.0.0/24 is directly connected, eth1
+C    *> 127.0.0.0/8 is directly connected, lo
+C    *> 203.0.113.16/29 is directly connected, eth0

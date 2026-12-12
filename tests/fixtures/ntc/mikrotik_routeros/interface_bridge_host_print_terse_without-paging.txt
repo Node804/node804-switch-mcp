@@ -1,0 +1,4 @@
+ 0  DL mac-address=48:A9:8A:00:00:01 vid=1 interface=bridge bridge=bridge
+ 1  D  mac-address=24:5A:4C:00:00:05 vid=1 interface=ether2 bridge=bridge
+ 2  D  mac-address=00:50:56:01:00:09 vid=20 interface=ether2 bridge=bridge
+ 3  D  mac-address=00:11:22:33:44:55 vid=1 interface=ether1 bridge=bridge

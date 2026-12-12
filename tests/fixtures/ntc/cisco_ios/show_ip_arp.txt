@@ -1,0 +1,5 @@
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.0.10.1               -   0011.2233.4400  ARPA   Vlan10
+Internet  10.0.10.20             12   00aa.bbcc.ddee  ARPA   Vlan10
+Internet  10.0.10.30              0   Incomplete      ARPA
+Internet  10.0.20.5               3   00de.adbe.ef01  ARPA   Vlan20

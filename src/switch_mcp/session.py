@@ -13,7 +13,7 @@ from node804_mcp_toolkit import TlsConfig
 
 from .config.switches import SSH_ENGINES, SwitchEntry, is_multi_switch, resolve_switch
 from .drivers import SwitchDriver, get_driver
-from .drivers.registry import is_generic
+from .drivers.registry import AUTO_PLATFORM, canonical_platform, is_generic
 from .transports import AutoTransport, RestTransport, RpcTransport, SshTransport, Transport
 from .transports.netmiko_ssh import NetmikoTransport
 
@@ -39,6 +39,39 @@ class ResolveError(Exception):
 
 _cache: dict[str, tuple[SwitchEntry, SwitchSession]] = {}
 _lock = threading.Lock()
+_detected: dict[tuple[str, str, int], str] = {}
+"""(switch name, host, ssh port) -> platform detected for an ``auto`` entry."""
+_detect_lock = threading.Lock()
+
+
+def detected_platform(entry: SwitchEntry) -> str | None:
+    """The platform detected for an ``auto`` switch, if it has been used yet."""
+    return _detected.get((entry.name, entry.host, entry.ssh_port))
+
+
+def _resolve_auto(entry: SwitchEntry) -> SwitchDriver:
+    """Detect an ``auto`` switch's OS once (one SSH login) and cache the result
+    for the life of the server. Never guesses: a failed detection is an error."""
+    from .detect import detect_device_type
+
+    key = (entry.name, entry.host, entry.ssh_port)
+    with _detect_lock:
+        platform = _detected.get(key)
+        if platform is None:
+            best, note = detect_device_type(
+                entry.host, entry.ssh_port, [(entry.username, entry.password or "")]
+            )
+            platform = canonical_platform(best) if best else None
+            if platform is None or platform == AUTO_PLATFORM:
+                raise ResolveError(
+                    f"Switch '{entry.name}' has platform 'auto' and its OS could not be "
+                    f"detected ({note}). Set its platform (node804-switch-setup add "
+                    f"{entry.name} {entry.host} --platform <name>; see list_platforms)."
+                )
+            _detected[key] = platform
+    driver = get_driver(platform)
+    assert driver is not None
+    return driver
 
 
 def _timeout() -> float:
@@ -154,7 +187,10 @@ def get_session(name: str | None, tls: TlsConfig) -> SwitchSession:
             "No switch configured. Run 'node804-switch-setup add' or set "
             "SWITCH_HOST / SWITCH_USERNAME / SWITCH_PASSWORD."
         )
-    driver = get_driver(entry.platform)
+    if canonical_platform(entry.platform) == AUTO_PLATFORM:
+        driver: SwitchDriver | None = _resolve_auto(entry)
+    else:
+        driver = get_driver(entry.platform)
     if driver is None:
         raise ResolveError(
             f"Switch '{entry.name}' has unknown platform '{entry.platform}'. "
@@ -176,12 +212,15 @@ def reset_sessions() -> None:
         for _, s in _cache.values():
             s.transport.close()
         _cache.clear()
+    with _detect_lock:
+        _detected.clear()
 
 
 __all__ = [
     "ResolveError",
     "SwitchSession",
     "build_transport",
+    "detected_platform",
     "get_session",
     "reset_sessions",
     "resolve_ssh_engine",

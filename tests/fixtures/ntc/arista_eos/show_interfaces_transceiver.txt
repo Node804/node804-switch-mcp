@@ -1,0 +1,9 @@
+If device is externally calibrated, only calibrated values are printed.
+N/A: not applicable, Tx: transmit, Rx: receive.
+mA: milliamperes, dBm: decibels (milliwatts).
+                                Bias      Optical   Optical
+          Temp       Voltage    Current   Tx Power  Rx Power
+Port      (Celsius)  (Volts)    (mA)      (dBm)     (dBm)     Last Update
+--------- ---------- ---------- --------- --------- --------- -------------------
+Et49      34.18      3.29       6.53      -2.31     -14.92    0:00:03 ago
+Et50      33.05      3.30       6.60      -2.20     -2.85     0:00:03 ago

@@ -14,10 +14,16 @@ from typing import Annotated, Any
 from node804_mcp_toolkit import AuditSink, Mode, Pagination, describe_tls
 from pydantic import Field
 
-from ..config.switches import get_defaults, is_multi_switch, list_switch_entries
+from ..config.switches import (
+    get_defaults,
+    is_multi_switch,
+    list_switch_entries,
+    resolve_switch,
+)
 from ..config_redact import redact_config
 from ..drivers import base as caps
 from ..drivers import list_drivers
+from ..drivers.ntc import NETMIKO_TO_NTC, structured_capabilities
 from ..parsing import filter_lines
 from ..transports.ssh import default_known_hosts_path
 from ._common import SwitchParam, ToolContext, execute
@@ -100,7 +106,14 @@ def register_status_tools(ctx: ToolContext, *, audit_sink: AuditSink) -> None:
     async def list_switches() -> dict[str, Any]:
         """Configured switches (name, host, platform, transport) and shared defaults.
         Never returns passwords."""
+        from ..session import detected_platform
+
         entries = list_switch_entries()
+        for e in entries:
+            if str(e.get("platform") or "").lower() == "auto":
+                se = resolve_switch(e["name"])
+                found = detected_platform(se) if se else None
+                e["detected_platform"] = found or "not yet (detected on first use)"
         return {
             "count": len(entries),
             "multi_switch": is_multi_switch(),
@@ -119,7 +132,15 @@ def register_status_tools(ctx: ToolContext, *, audit_sink: AuditSink) -> None:
             "netmiko_fallback": {
                 "device_types": len(list_netmiko_types()),
                 "platform_form": "netmiko:<device_type>",
-                "supports": "run_show_command only; structured tools need one of our drivers",
+                "supports": (
+                    "Structured tools via community ntc-templates parsers on the types "
+                    "listed in 'structured'; CLI text tools (run_show_command, running "
+                    "config, logs) on every type. Unrecognised output returns "
+                    "parse_warning + raw."
+                ),
+                "structured": {
+                    t: sorted(structured_capabilities(t)) for t in sorted(NETMIKO_TO_NTC)
+                },
             },
         }
 

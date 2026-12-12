@@ -1,0 +1,9 @@
+
+Switch: 1
+
+System Description............................. EdgeSwitch 24-Port Lite, 1.9.3.5221151, Linux 3.6.5-f4a26ed5, 0.0.0.0000000
+Machine Type................................... EdgeSwitch 24-Port Lite
+Machine Model.................................. ES-24-Lite
+Serial Number.................................. 7483C2000001
+Burned In MAC Address.......................... 74:83:C2:00:00:01
+Software Version............................... 1.9.3.5221151

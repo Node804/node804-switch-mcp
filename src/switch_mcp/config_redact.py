@@ -13,6 +13,9 @@ Covers the forms seen across FSOS, ArubaOS-Switch, AOS-CX and Cisco-like CLIs:
 * SNMP communities and SNMPv3 ``auth``/``priv`` (and ``auth-pass``/``priv-pass``)
   values
 * AOS-CX ``ciphertext``/``plaintext`` blobs anywhere
+* Comware / Huawei ``cipher``/``irreversible-cipher``/``simple``/``hash`` values,
+  FortiOS ``ENC`` values (``set password ENC ...``, ``set psksecret ENC ...``)
+* RouterOS ``name=value`` secrets (``password=``, ``secret=``, ``*-key=``)
 
 Redaction errs on the side of hiding. One exception keeps show-command tables
 readable: a bare ``key`` followed by a short number (LACP keys, key-chain IDs)
@@ -37,9 +40,8 @@ _VALUE: Final = (
     r'("[^"]*"|\S+)'
 )
 _TYPE: Final = (
-    r"(?:(?:\d{1,2}|sha\d*|md5|des|3des|aes\d*|hmac-sha\d*|ciphertext|plaintext|encrypted|hashed)"
-    + _SP
-    + r")?"
+    r"(?:(?:\d{1,2}|sha\d*|md5|des|3des|aes\d*|hmac-sha\d*|ciphertext|plaintext|encrypted|hashed|"
+    r"irreversible-cipher|cipher|simple|hash|enc)" + _SP + r")?"
 )
 
 _RULES: Final[tuple[re.Pattern[str], ...]] = (
@@ -67,14 +69,23 @@ _RULES: Final[tuple[re.Pattern[str], ...]] = (
     re.compile(rf"(?i)(\bkey-value{_SP}{_TYPE}){_VALUE}"),
     # SNMPv3: auth sha "<pw>" priv aes "<pw>" / auth-pass ciphertext X / priv-pass ...
     re.compile(rf"(?i)(\b(?:auth|priv)(?:-pass(?:word)?)?{_SP}{_TYPE}{_TYPE}){_VALUE}"),
-    # SNMP communities
-    re.compile(rf"(?i)(\bcommunity{_SP}){_VALUE}"),
-    # AOS-CX blobs
-    re.compile(rf"(?i)(\b(?:ciphertext|plaintext){_SP})(\S+)"),
+    # SNMP communities (Comware / Huawei: community read|write [simple|cipher] <value>)
+    re.compile(
+        rf"(?i)(\bcommunity{_SP}(?:(?:read|write|notify){_SP})?(?:(?:simple|cipher){_SP})?)"
+        + _VALUE
+    ),
+    # AOS-CX blobs; Comware / Huawei cipher text; FortiOS 'ENC <value>'
+    re.compile(rf"(?i)(\b(?:ciphertext|plaintext|irreversible-cipher|cipher){_SP})(\S+)"),
+    re.compile(rf"(\bENC{_SP})(\S+)"),
+    # RouterOS name=value secrets (/export, print detail)
+    re.compile(
+        r"(?i)((?<![\w-])[\w-]*(?:password|passwd|secret|passphrase|psk|-key)=)"
+        r'("[^"]*"|\S+)'
+    ),
     # password / secret / passphrase / psk ... always hidden
     re.compile(
-        rf"(?i)(\b(?:enable{_SP})?(?:password|secret|passphrase|pre-shared-key|psk|"
-        rf"auth-key|md5-key|key-string|tacacs-key|radius-key){_SP}"
+        rf"(?i)(\b(?:enable{_SP})?(?:password|passwd|secret|psksecret|passphrase|pre-shared-key|"
+        rf"psk|auth-key|authentication-key|md5-key|key-string|tacacs-key|radius-key){_SP}"
         rf"(?!(?:manager|operator|port-access)\b){_TYPE}){_VALUE}"
     ),
 )
@@ -100,13 +111,28 @@ def _mask_key(m: re.Match[str]) -> str:
     return f"{m.group(1)}{MASK}"
 
 
+# PEM private keys (FortiOS 'set private-key', RouterOS exports, ...). Multi-line, so
+# no line rule holds them: the whole block goes, or everything after an unterminated
+# BEGIN when the output was cut off.
+_PEM_KEY_RE: Final = re.compile(
+    r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----.*?(?:-----END [A-Z0-9 ]*PRIVATE KEY-----|\Z)",
+    re.DOTALL,
+)
+
+
 def redact_config(text: str) -> str:
     """Mask secret values in configuration / CLI text. Idempotent."""
     if not text:
         return text
+    text = _PEM_KEY_RE.sub(MASK, text)
+    # A value already starting with MASK ("<redacted>;" in Junos) stays as it is.
     for rule in _RULES:
-        text = rule.sub(lambda m: f"{m.group(1)}{MASK}" if m.group(2) != MASK else m.group(0), text)
-    return _KEY_RULE.sub(lambda m: m.group(0) if m.group(2) == MASK else _mask_key(m), text)
+        text = rule.sub(
+            lambda m: m.group(0) if m.group(2).startswith(MASK) else f"{m.group(1)}{MASK}", text
+        )
+    return _KEY_RULE.sub(
+        lambda m: m.group(0) if m.group(2).startswith(MASK) else _mask_key(m), text
+    )
 
 
 __all__ = ["MASK", "redact_config"]

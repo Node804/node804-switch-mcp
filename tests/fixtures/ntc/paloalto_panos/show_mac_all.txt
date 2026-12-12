@@ -1,0 +1,5 @@
+MAC table configuration for: ethernet1/4.20
+
+vlan       hw address           interface                   status       ttl
+---------------------------------------------------------------------------------------------
+ethernet1/4.20 00:50:56:01:00:01 ethernet1/4                  c            1800
